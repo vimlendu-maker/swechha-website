@@ -499,3 +499,9 @@ What happened: 53 video posts were collected into `window.__vj`, then lost when 
 What happened: the owner asked for Swechha's podcast series on his page. Ten episodes on @swechhaindia name him in the title or description. The 2026 series' first episode (`_ZZ4TaY_CQo`) does not, although he probably hosts it, so it was left out rather than assumed.
 
 **Do:** keep the organisation's own content in its own group (`profile: "podcast"`) and never mix it into the coverage groups. If an episode's page doesn't name him, ask the owner whether he's in it rather than inferring it from the series.
+
+## 2026-11-29 — A prior run's own backlog count can itself be stale; recount from the full list, not the last report's number
+
+Yesterday's record correctly identified the `docs(lessons)` PR backlog but searched only from 2026-11-14 onward and reported "10 stuck PRs." The unfiltered `gh pr list --state open` shows the first one is #230, opened 2026-09-29 — the true count is 32, spanning 61 days, not 18. The 2026-10-26 lesson ("a hand-curated shortlist is a starting point, not the universe") applies to a *prior run's own* count just as much as to a title-pattern audit done fresh — re-deriving from the full list cost one extra `gh pr list` call and changed the finding materially.
+
+**Do:** when citing a backlog or count that a previous day's record already gave a number for, re-run the full, unfiltered query before repeating that number — a daily escalation can itself accumulate the exact staleness it's trying to report on.
