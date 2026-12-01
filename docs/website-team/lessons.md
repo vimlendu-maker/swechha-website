@@ -499,3 +499,15 @@ What happened: 53 video posts were collected into `window.__vj`, then lost when 
 What happened: the owner asked for Swechha's podcast series on his page. Ten episodes on @swechhaindia name him in the title or description. The 2026 series' first episode (`_ZZ4TaY_CQo`) does not, although he probably hosts it, so it was left out rather than assumed.
 
 **Do:** keep the organisation's own content in its own group (`profile: "podcast"`) and never mix it into the coverage groups. If an episode's page doesn't name him, ask the owner whether he's in it rather than inferring it from the series.
+
+## 2026-12-01 — A Story share can go unbuilt even when its grid parent is fully built, with no flag anywhere
+
+What happened: SF-20261201-60 (the same-day Story share of a fully-built, creative-PASSed SF-20261201-10) has no `queue/` directory at all, while its next-day sibling SF-20261202-60 is fully built. Nothing in the calendar row, the parent's handoff, or any alert I could read named the gap; it surfaced only by diffing queue directories against the calendar.
+**Do:** when checking a Farm (or Swechha) day's completeness, check the *share* row's own queue directory, not just its parent's — a built grid post does not imply its Story share was built.
+**Source:** this run; `calendar/months/swechha-farm/2026-12.json` SF-20261201-10/-60; `queue/SF-20261201-10/` vs. `queue/SF-20261201-60/` (absent).
+
+## 2026-12-01 — The automated pipeline's commit cadence is itself a usable health signal
+
+What happened: `git log --since` showed hourly `build`/`desk`/`facts` commits through 2026-11-30T00:36:31Z, then none in the following 38+ hours — found with permitted read-only commands (`git log`), with no VM access at all.
+**Do:** the Head of Social should check `git log --oneline -20` and the gap since the newest commit as a standing first step, before anything else, as a free proxy for VM pipeline health when systemd itself is unreachable.
+**Source:** this run; `git log` on `origin/main`, commits `f85e394e` back to `85ab302b`.
