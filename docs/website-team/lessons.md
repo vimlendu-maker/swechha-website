@@ -499,3 +499,28 @@ What happened: 53 video posts were collected into `window.__vj`, then lost when 
 What happened: the owner asked for Swechha's podcast series on his page. Ten episodes on @swechhaindia name him in the title or description. The 2026 series' first episode (`_ZZ4TaY_CQo`) does not, although he probably hosts it, so it was left out rather than assumed.
 
 **Do:** keep the organisation's own content in its own group (`profile: "podcast"`) and never mix it into the coverage groups. If an episode's page doesn't name him, ask the owner whether he's in it rather than inferring it from the series.
+
+## 2026-12-02 — A handoff can self-certify PASS while its own checks say NOT RUN; the Head of Social found one, not a gate
+
+What happened: SW-20261203-10's Creative Director handoff recorded `"state":"PASS"` while three of its own listed checks read "NOT RUN" or "NOT FULLY CHECKED" — the exact condition `config/agents/contracts.json` `never_a_pass` rules out ("a check that did not run" is never a pass). Its own sibling handoffs, written the same batch the same night, correctly used `"NEEDS HUMAN REVIEW"` for the identical situation (no shell, nothing rendered). No code gate caught the mismatch; it surfaced only on a manual read of the handoff file.
+
+**Do:** before trusting a handoff's `state`, read its own `checks` array; a `state:"PASS"` beside any `"NOT RUN"`/`"NOT FULLY CHECKED"` result is itself a defect to report, routed back to the role that wrote it — never treated as a pass regardless of the headline field. Consider a code check that enforces this mechanically rather than relying on a later read.
+**Source:** `queue/SW-20261203-10/handoffs/20261123T0010Z-creative-director.json`; this run, 2026-12-02.
+
+## 2026-12-02 — Two imminent Farm Reels had no queue item at all, while next week's rows were already drafted
+
+What happened: SF-20261203-11 (Reel, due in <24 h at the time of review) and its Story share had no `queue/` folder whatsoever — no research, no reel.json — although the Farm's 7–13 Dec rows already carried handoffs through the Creative Director. The row's own brief names six album sessions as already "spent" by earlier Reels, which may be why it stalled, but nothing routed it back to the Strategist as the 2026-10-23 lesson prescribes ("a Reel that cannot reach its minimum goes back to the Strategist as a photo-kind tile").
+
+**Do:** when a Reel row has no queue item at all inside its own 48-hour window, that is a signal the Reel Director should have already returned it — check for a return note before assuming the row is merely queued; if none exists, it is a silent stall, not a return.
+**Source:** `calendar/months/swechha-farm/2026-12.json` SF-20261203-11/-61; `Glob queue/SF-20261203-11/**` → no files found; this run, 2026-12-02.
+
+## 2026-12-02 — Two readable copies of `platform-switches.json` disagree, and neither may be the VM's live file
+
+What happened: this Mac holds two copies — the repo's `governance/platform-switches.json` and `~/.swechha-ai/control-tower/governance/platform-switches.json` — that disagree on `swechha.linkedin`, `green-the-map.instagram/facebook` and (consistently, both "off") `swechha-farm.instagram`, the last of which conflicts with `accounts.json`'s claim that Farm's Facebook is "CONNECTED… publishing ON (F4)".
+
+**Do:** when two copies of a switches/accounts file disagree, name both files and both values and pick no side; treat the disagreement itself as the finding, since neither copy on this Mac is guaranteed to be the VM's live file that the publisher actually reads.
+**Source:** `governance/platform-switches.json`, `~/.swechha-ai/control-tower/governance/platform-switches.json`, `governance/accounts.json`; this run, 2026-12-02.
+
+---
+
+**Summary, in the report's own first lines' spirit:** nothing in the 2–4 December window is clean. It is not quiet, and I say so plainly: every item I could find evidence for is **BLOCKED** — by an unapproved GTM month, by unbuilt Farm Reels, by a mis-graded Swechha handoff, or by a platform switch that two files describe differently. The one genuinely quiet finding is the Reading's fill source, which is fresh and would not be refused.
