@@ -3,39 +3,43 @@
   "state": "Delhi",
   "source": {
     "name": "Central Pollution Control Board",
-    "served_by": "data.gov.in mirror (resource 3b01bcb8)",
-    "via": "data.gov.in — Real time Air Quality Index from various locations",
-    "resource": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
-    "url": "https://api.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "served_by": "CPCB CAAQMS live feed (airquality.cpcb.gov.in/caaqms/rss_feed)",
+    "via": "CPCB CAAQMS live feed — airquality.cpcb.gov.in/caaqms/rss_feed (keyless XML, hourly)",
+    "url": "https://airquality.cpcb.gov.in/caaqms/rss_feed",
     "returns": "per-station, per-pollutant CPCB sub-indexes — the index itself, not concentrations",
-    "note": "fallback run — the CAAQMS live feed did not serve: did not answer: unreachable via fetch (fetch failed (Connect Timeout Error (attempted address: airquality.cpcb.gov.in:443, timeout: 10000ms))) and via curl (curl transport failed: curl: (28) Connection timed out after 15002 milliseconds) and via relay (relay answered HTTP 502 with no upstream status — the relay itself refused or does not exist yet, so the source has not been asked)"
+    "integrity": {
+      "stations_compared": 554,
+      "disagreeing": 0,
+      "rule": "our worst raw Avg sub-index vs CPCB's own <Air_Quality_Index> Value, ±1"
+    },
+    "fallback": "data.gov.in mirror (resource 3b01bcb8) — used only when this feed fails its gates; never mixed"
   },
   "derivation": "AQI read from CPCB's own published per-pollutant sub-indexes — this feed carries the index, not concentrations, and nothing here recomputes it. A station's AQI is its worst sub-index, and the headline reading is the WORST MONITOR of those reporting, named, not a city average. CPCB's own city figure is the mean of the stations and is carried separately as city_mean. Concentrations shown are implied back from the sub-index using the breakpoint table in \"About National Air Quality Index\", never measured.",
   "state_label": "LIVE",
-  "observation_age_hours": 1.1,
+  "observation_age_hours": 0.2,
   "observed": {
     "y": 2026,
     "m": 12,
     "d": 4,
-    "hh": 5,
+    "hh": 6,
     "mi": 0,
-    "raw": "04-12-2026 05:00:00"
+    "raw": "04-12-2026 06:00:00"
   },
   "fetched": {
-    "epochMs": 1796344451444
+    "epochMs": 1796344819079
   },
   "time": {
-    "cpcb_observed_ist": "04-12-2026 05:00:00",
+    "cpcb_observed_ist": "04-12-2026 06:00:00",
     "cpcb_observed_parts": {
       "y": 2026,
       "m": 12,
       "d": 4,
-      "hh": 5,
+      "hh": 6,
       "mi": 0
     },
-    "swechha_checked_utc": "2026-12-04T00:34:11.443Z",
-    "swechha_first_saw_utc": "2026-12-03T23:40:18.758Z",
-    "observation_age_minutes_at_check": 66,
+    "swechha_checked_utc": "2026-12-04T00:40:19.077Z",
+    "swechha_first_saw_utc": "2026-12-04T00:40:19.077Z",
+    "observation_age_minutes_at_check": 12,
     "note": "cpcb_observed_ist is when the AIR was measured (CPCB’s own stamp, IST wall-clock text, never converted); swechha_checked_utc is when WE ASKED CPCB (UTC ISO). They are different clocks and different facts, and must never be swapped or mixed."
   },
   "limits": {
@@ -140,12 +144,21 @@
     "selectedFrom": 57,
     "stations": 57,
     "pollutants": {
+      "PM2.5": {
+        "sub": 395,
+        "subMin": 358,
+        "subMax": 463,
+        "averaging": "24-hour",
+        "impliedConc": 243.5,
+        "impliedUnit": "µg/m³",
+        "concBasis": "implied-from-subindex"
+      },
       "PM10": {
-        "sub": 306,
+        "sub": 310,
         "subMin": 239,
         "subMax": 426,
         "averaging": "24-hour",
-        "impliedConc": 355,
+        "impliedConc": 358.2,
         "impliedUnit": "µg/m³",
         "concBasis": "implied-from-subindex"
       },
@@ -167,24 +180,6 @@
         "impliedUnit": "µg/m³",
         "concBasis": "implied-from-subindex"
       },
-      "CO": {
-        "sub": 121,
-        "subMin": 112,
-        "subMax": 129,
-        "averaging": "8-hour",
-        "impliedConc": 3.7,
-        "impliedUnit": "mg/m³",
-        "concBasis": "implied-from-subindex"
-      },
-      "PM2.5": {
-        "sub": 395,
-        "subMin": 358,
-        "subMax": 463,
-        "averaging": "24-hour",
-        "impliedConc": 243.5,
-        "impliedUnit": "µg/m³",
-        "concBasis": "implied-from-subindex"
-      },
       "SO2": {
         "sub": 27,
         "subMin": 19,
@@ -192,6 +187,15 @@
         "averaging": "24-hour",
         "impliedConc": 21.6,
         "impliedUnit": "µg/m³",
+        "concBasis": "implied-from-subindex"
+      },
+      "CO": {
+        "sub": 120,
+        "subMin": 110,
+        "subMax": 129,
+        "averaging": "8-hour",
+        "impliedConc": 3.6,
+        "impliedUnit": "mg/m³",
         "concBasis": "implied-from-subindex"
       }
     }
@@ -212,12 +216,21 @@
     "lat": 28.5504249,
     "lng": 77.2159377,
     "pollutants": {
+      "PM2.5": {
+        "sub": 395,
+        "subMin": 358,
+        "subMax": 463,
+        "averaging": "24-hour",
+        "impliedConc": 243.5,
+        "impliedUnit": "µg/m³",
+        "concBasis": "implied-from-subindex"
+      },
       "PM10": {
-        "sub": 306,
+        "sub": 310,
         "subMin": 239,
         "subMax": 426,
         "averaging": "24-hour",
-        "impliedConc": 355,
+        "impliedConc": 358.2,
         "impliedUnit": "µg/m³",
         "concBasis": "implied-from-subindex"
       },
@@ -239,24 +252,6 @@
         "impliedUnit": "µg/m³",
         "concBasis": "implied-from-subindex"
       },
-      "CO": {
-        "sub": 121,
-        "subMin": 112,
-        "subMax": 129,
-        "averaging": "8-hour",
-        "impliedConc": 3.7,
-        "impliedUnit": "mg/m³",
-        "concBasis": "implied-from-subindex"
-      },
-      "PM2.5": {
-        "sub": 395,
-        "subMin": 358,
-        "subMax": 463,
-        "averaging": "24-hour",
-        "impliedConc": 243.5,
-        "impliedUnit": "µg/m³",
-        "concBasis": "implied-from-subindex"
-      },
       "SO2": {
         "sub": 27,
         "subMin": 19,
@@ -265,14 +260,23 @@
         "impliedConc": 21.6,
         "impliedUnit": "µg/m³",
         "concBasis": "implied-from-subindex"
+      },
+      "CO": {
+        "sub": 120,
+        "subMin": 110,
+        "subMax": 129,
+        "averaging": "8-hour",
+        "impliedConc": 3.6,
+        "impliedUnit": "mg/m³",
+        "concBasis": "implied-from-subindex"
       }
     }
   },
   "spread": {
     "stations": 57,
     "best": {
-      "aqi": 185,
-      "station": "Lodhi Road, Delhi - IITM"
+      "aqi": 184,
+      "station": "Uttam Nagar, Delhi-DPCC"
     },
     "worst": {
       "aqi": 395,
@@ -289,24 +293,33 @@
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
+        "PM2.5",
         "PM10",
         "NO2",
         "NH3",
-        "CO",
-        "PM2.5",
-        "SO2"
+        "SO2",
+        "CO"
       ],
       "notReported": [
         "OZONE",
         "PB"
       ],
       "pollutants": {
+        "PM2.5": {
+          "sub": 395,
+          "subMin": 358,
+          "subMax": 463,
+          "averaging": "24-hour",
+          "impliedConc": 243.5,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "PM10": {
-          "sub": 306,
+          "sub": 310,
           "subMin": 239,
           "subMax": 426,
           "averaging": "24-hour",
-          "impliedConc": 355,
+          "impliedConc": 358.2,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -328,24 +341,6 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "CO": {
-          "sub": 121,
-          "subMin": 112,
-          "subMax": 129,
-          "averaging": "8-hour",
-          "impliedConc": 3.7,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 395,
-          "subMin": 358,
-          "subMax": 463,
-          "averaging": "24-hour",
-          "impliedConc": 243.5,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "SO2": {
           "sub": 27,
           "subMin": 19,
@@ -354,15 +349,24 @@
           "impliedConc": 21.6,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 120,
+          "subMin": 110,
+          "subMax": 129,
+          "averaging": "8-hour",
+          "impliedConc": 3.6,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
         }
       },
       "stamp": {
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -373,11 +377,11 @@
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "SO2",
-        "NO2",
         "PM2.5",
         "PM10",
+        "NO2",
         "NH3",
+        "SO2",
         "CO"
       ],
       "notReported": [
@@ -385,24 +389,6 @@
         "PB"
       ],
       "pollutants": {
-        "SO2": {
-          "sub": 23,
-          "subMin": 10,
-          "subMax": 31,
-          "averaging": "24-hour",
-          "impliedConc": 18.4,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 34,
-          "subMin": 26,
-          "subMax": 47,
-          "averaging": "24-hour",
-          "impliedConc": 27.2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM2.5": {
           "sub": 389,
           "subMin": 313,
@@ -421,6 +407,15 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
+        "NO2": {
+          "sub": 34,
+          "subMin": 26,
+          "subMax": 47,
+          "averaging": "24-hour",
+          "impliedConc": 27.2,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "NH3": {
           "sub": 6,
           "subMin": 3,
@@ -430,9 +425,18 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
+        "SO2": {
+          "sub": 22,
+          "subMin": 8,
+          "subMax": 31,
+          "averaging": "24-hour",
+          "impliedConc": 17.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "CO": {
-          "sub": 84,
-          "subMin": 50,
+          "sub": 86,
+          "subMin": 54,
           "subMax": 106,
           "averaging": "8-hour",
           "impliedConc": 1.7,
@@ -444,24 +448,24 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Aya Nagar, Delhi - IITM",
       "lat": 28.4706914,
       "lng": 77.1099364,
-      "aqi": 369,
+      "aqi": 371,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "CO",
-        "OZONE",
-        "PM10",
         "PM2.5",
-        "NO2"
+        "PM10",
+        "NO2",
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "SO2",
@@ -469,39 +473,21 @@
         "PB"
       ],
       "pollutants": {
-        "CO": {
-          "sub": 80,
-          "subMin": 66,
-          "subMax": 95,
-          "averaging": "8-hour",
-          "impliedConc": 1.6,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 6,
-          "subMin": 5,
-          "subMax": 8,
-          "averaging": "8-hour",
-          "impliedConc": 6,
+        "PM2.5": {
+          "sub": 371,
+          "subMin": 324,
+          "subMax": 424,
+          "averaging": "24-hour",
+          "impliedConc": 212.2,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "PM10": {
-          "sub": 256,
+          "sub": 258,
           "subMin": 168,
           "subMax": 359,
           "averaging": "24-hour",
-          "impliedConc": 306,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 369,
-          "subMin": 324,
-          "subMax": 424,
-          "averaging": "24-hour",
-          "impliedConc": 209.6,
+          "impliedConc": 308,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -513,79 +499,22 @@
           "impliedConc": 31.2,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
-        }
-      },
-      "stamp": {
-        "y": 2026,
-        "m": 12,
-        "d": 4,
-        "hh": 5,
-        "mi": 0,
-        "raw": "04-12-2026 05:00:00"
-      }
-    },
-    {
-      "station": "North Campus, DU, Delhi - IITM",
-      "lat": 28.689924,
-      "lng": 77.214261,
-      "aqi": 362,
-      "band": "Very Poor",
-      "governing": "PM2.5",
-      "reported": [
-        "PM2.5",
-        "NO2",
-        "PM10",
-        "CO",
-        "OZONE"
-      ],
-      "notReported": [
-        "SO2",
-        "NH3",
-        "PB"
-      ],
-      "pollutants": {
-        "PM2.5": {
-          "sub": 362,
-          "subMin": 310,
-          "subMax": 429,
-          "averaging": "24-hour",
-          "impliedConc": 200.5,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 84,
-          "subMin": 40,
-          "subMax": 147,
-          "averaging": "24-hour",
-          "impliedConc": 67.3,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 262,
-          "subMin": 185,
-          "subMax": 384,
-          "averaging": "24-hour",
-          "impliedConc": 312,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
         },
         "CO": {
-          "sub": 129,
-          "subMin": 120,
-          "subMax": 142,
+          "sub": 81,
+          "subMin": 66,
+          "subMax": 95,
           "averaging": "8-hour",
-          "impliedConc": 4.3,
+          "impliedConc": 1.7,
           "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
         "OZONE": {
-          "sub": 15,
-          "subMin": 14,
-          "subMax": 16,
+          "sub": 5,
+          "subMin": 5,
+          "subMax": 6,
           "averaging": "8-hour",
-          "impliedConc": 15,
+          "impliedConc": 5,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -594,82 +523,55 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "IGNOU_Maidan Garhi, Delhi - DPCC",
       "lat": 28.493624,
       "lng": 77.201159,
-      "aqi": 361,
+      "aqi": 362,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "SO2",
         "PM2.5",
         "PM10",
-        "CO",
-        "OZONE",
         "NO2",
-        "NH3"
+        "NH3",
+        "SO2",
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
-        "SO2": {
-          "sub": 5,
-          "subMin": 3,
-          "subMax": 7,
-          "averaging": "24-hour",
-          "impliedConc": 4,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM2.5": {
-          "sub": 361,
+          "sub": 362,
           "subMin": 303,
           "subMax": 455,
           "averaging": "24-hour",
-          "impliedConc": 199.2,
+          "impliedConc": 200.5,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "PM10": {
-          "sub": 209,
+          "sub": 210,
           "subMin": 143,
           "subMax": 330,
           "averaging": "24-hour",
-          "impliedConc": 259,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 117,
-          "subMin": 113,
-          "subMax": 120,
-          "averaging": "8-hour",
-          "impliedConc": 3.4,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 33,
-          "subMin": 21,
-          "subMax": 43,
-          "averaging": "8-hour",
-          "impliedConc": 33,
+          "impliedConc": 260,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "NO2": {
-          "sub": 49,
+          "sub": 50,
           "subMin": 30,
           "subMax": 90,
           "averaging": "24-hour",
-          "impliedConc": 39.2,
+          "impliedConc": 40,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -681,15 +583,42 @@
           "impliedConc": 12,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
+        },
+        "SO2": {
+          "sub": 5,
+          "subMin": 3,
+          "subMax": 7,
+          "averaging": "24-hour",
+          "impliedConc": 4,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 116,
+          "subMin": 108,
+          "subMax": 120,
+          "averaging": "8-hour",
+          "impliedConc": 3.3,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 30,
+          "subMin": 17,
+          "subMax": 41,
+          "averaging": "8-hour",
+          "impliedConc": 30,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
         }
       },
       "stamp": {
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -701,10 +630,10 @@
       "governing": "PM2.5",
       "reported": [
         "PM2.5",
-        "OZONE",
         "PM10",
         "NO2",
-        "CO"
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "SO2",
@@ -721,6 +650,33 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
+        "PM10": {
+          "sub": 331,
+          "subMin": 168,
+          "subMax": 445,
+          "averaging": "24-hour",
+          "impliedConc": 374.9,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 30,
+          "subMin": 8,
+          "subMax": 78,
+          "averaging": "24-hour",
+          "impliedConc": 24,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 137,
+          "subMin": 107,
+          "subMax": 166,
+          "averaging": "8-hour",
+          "impliedConc": 5,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "OZONE": {
           "sub": 9,
           "subMin": 7,
@@ -729,57 +685,30 @@
           "impliedConc": 9,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 332,
-          "subMin": 168,
-          "subMax": 445,
-          "averaging": "24-hour",
-          "impliedConc": 375.7,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 29,
-          "subMin": 8,
-          "subMax": 78,
-          "averaging": "24-hour",
-          "impliedConc": 23.2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 145,
-          "subMin": 116,
-          "subMax": 167,
-          "averaging": "8-hour",
-          "impliedConc": 5.6,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
         }
       },
       "stamp": {
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
-      "station": "Pusa, Delhi - IITM",
-      "lat": 28.63611,
-      "lng": 77.173332,
-      "aqi": 358,
+      "station": "North Campus, DU, Delhi - IITM",
+      "lat": 28.689924,
+      "lng": 77.214261,
+      "aqi": 359,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "OZONE",
+        "PM2.5",
+        "PM10",
         "NO2",
         "CO",
-        "PM10",
-        "PM2.5"
+        "OZONE"
       ],
       "notReported": [
         "SO2",
@@ -787,48 +716,48 @@
         "PB"
       ],
       "pollutants": {
-        "OZONE": {
-          "sub": 9,
-          "subMin": 8,
-          "subMax": 11,
-          "averaging": "8-hour",
-          "impliedConc": 9,
+        "PM2.5": {
+          "sub": 359,
+          "subMin": 310,
+          "subMax": 429,
+          "averaging": "24-hour",
+          "impliedConc": 196.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 257,
+          "subMin": 149,
+          "subMax": 384,
+          "averaging": "24-hour",
+          "impliedConc": 307,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "NO2": {
-          "sub": 71,
-          "subMin": 26,
-          "subMax": 138,
+          "sub": 85,
+          "subMin": 40,
+          "subMax": 147,
           "averaging": "24-hour",
-          "impliedConc": 56.9,
+          "impliedConc": 68.1,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "CO": {
-          "sub": 117,
-          "subMin": 102,
-          "subMax": 133,
+          "sub": 127,
+          "subMin": 110,
+          "subMax": 142,
           "averaging": "8-hour",
-          "impliedConc": 3.4,
+          "impliedConc": 4.2,
           "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "PM10": {
-          "sub": 221,
-          "subMin": 149,
-          "subMax": 336,
-          "averaging": "24-hour",
-          "impliedConc": 271,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 358,
-          "subMin": 307,
-          "subMax": 400,
-          "averaging": "24-hour",
-          "impliedConc": 195.3,
+        "OZONE": {
+          "sub": 15,
+          "subMin": 13,
+          "subMax": 16,
+          "averaging": "8-hour",
+          "impliedConc": 15,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -837,64 +766,112 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
+      }
+    },
+    {
+      "station": "Pusa, Delhi - IITM",
+      "lat": 28.63611,
+      "lng": 77.173332,
+      "aqi": 359,
+      "band": "Very Poor",
+      "governing": "PM2.5",
+      "reported": [
+        "PM2.5",
+        "PM10",
+        "NO2",
+        "CO",
+        "OZONE"
+      ],
+      "notReported": [
+        "SO2",
+        "NH3",
+        "PB"
+      ],
+      "pollutants": {
+        "PM2.5": {
+          "sub": 359,
+          "subMin": 307,
+          "subMax": 400,
+          "averaging": "24-hour",
+          "impliedConc": 196.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 223,
+          "subMin": 149,
+          "subMax": 336,
+          "averaging": "24-hour",
+          "impliedConc": 273,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 70,
+          "subMin": 26,
+          "subMax": 138,
+          "averaging": "24-hour",
+          "impliedConc": 56.1,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 113,
+          "subMin": 102,
+          "subMax": 128,
+          "averaging": "8-hour",
+          "impliedConc": 3.1,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 9,
+          "subMin": 7,
+          "subMax": 10,
+          "averaging": "8-hour",
+          "impliedConc": 9,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        }
+      },
+      "stamp": {
+        "y": 2026,
+        "m": 12,
+        "d": 4,
+        "hh": 6,
+        "mi": 0,
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Commonwealth Sports Complex, Delhi - DPCC",
       "lat": 28.615828,
       "lng": 77.271992,
-      "aqi": 349,
+      "aqi": 348,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "NO2",
-        "CO",
-        "OZONE",
         "PM2.5",
         "PM10",
+        "NO2",
         "NH3",
-        "SO2"
+        "SO2",
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
-        "NO2": {
-          "sub": 78,
-          "subMin": 42,
-          "subMax": 121,
-          "averaging": "24-hour",
-          "impliedConc": 62.5,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 32,
-          "subMin": 10,
-          "subMax": 54,
-          "averaging": "8-hour",
-          "impliedConc": 0.6,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 18,
-          "subMin": 15,
-          "subMax": 22,
-          "averaging": "8-hour",
-          "impliedConc": 18,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM2.5": {
-          "sub": 349,
+          "sub": 348,
           "subMin": 303,
           "subMax": 392,
           "averaging": "24-hour",
-          "impliedConc": 183.5,
+          "impliedConc": 182.2,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -904,6 +881,15 @@
           "subMax": 286,
           "averaging": "24-hour",
           "impliedConc": 261,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 78,
+          "subMin": 42,
+          "subMax": 121,
+          "averaging": "24-hour",
+          "impliedConc": 62.5,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -917,11 +903,29 @@
           "concBasis": "implied-from-subindex"
         },
         "SO2": {
-          "sub": 11,
+          "sub": 10,
           "subMin": 8,
-          "subMax": 14,
+          "subMax": 13,
           "averaging": "24-hour",
-          "impliedConc": 8.8,
+          "impliedConc": 8,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 36,
+          "subMin": 16,
+          "subMax": 54,
+          "averaging": "8-hour",
+          "impliedConc": 0.7,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 17,
+          "subMin": 15,
+          "subMax": 22,
+          "averaging": "8-hour",
+          "impliedConc": 17,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -930,64 +934,55 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "JNU, Delhi - DPCC",
       "lat": 28.540721,
       "lng": 77.168544,
-      "aqi": 347,
+      "aqi": 346,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "NO2",
-        "CO",
         "PM2.5",
         "PM10",
+        "NO2",
         "NH3",
-        "OZONE",
-        "SO2"
+        "SO2",
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
+        "PM2.5": {
+          "sub": 346,
+          "subMin": 310,
+          "subMax": 418,
+          "averaging": "24-hour",
+          "impliedConc": 179.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 217,
+          "subMin": 161,
+          "subMax": 369,
+          "averaging": "24-hour",
+          "impliedConc": 267,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "NO2": {
           "sub": 64,
           "subMin": 31,
           "subMax": 106,
           "averaging": "24-hour",
           "impliedConc": 51.3,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 104,
-          "subMin": 96,
-          "subMax": 115,
-          "averaging": "8-hour",
-          "impliedConc": 2.3,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 347,
-          "subMin": 310,
-          "subMax": 418,
-          "averaging": "24-hour",
-          "impliedConc": 180.9,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 221,
-          "subMin": 161,
-          "subMax": 369,
-          "averaging": "24-hour",
-          "impliedConc": 271,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -1000,15 +995,6 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "OZONE": {
-          "sub": 18,
-          "subMin": 17,
-          "subMax": 20,
-          "averaging": "8-hour",
-          "impliedConc": 18,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "SO2": {
           "sub": 3,
           "subMin": 2,
@@ -1017,61 +1003,154 @@
           "impliedConc": 2.4,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 107,
+          "subMin": 100,
+          "subMax": 115,
+          "averaging": "8-hour",
+          "impliedConc": 2.6,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 18,
+          "subMin": 17,
+          "subMax": 20,
+          "averaging": "8-hour",
+          "impliedConc": 18,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
         }
       },
       "stamp": {
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
+      }
+    },
+    {
+      "station": "Burari Crossing, Delhi - IITM",
+      "lat": 28.7256504,
+      "lng": 77.2011573,
+      "aqi": 345,
+      "band": "Very Poor",
+      "governing": "PM2.5",
+      "reported": [
+        "PM2.5",
+        "PM10",
+        "NO2",
+        "CO",
+        "OZONE"
+      ],
+      "notReported": [
+        "SO2",
+        "NH3",
+        "PB"
+      ],
+      "pollutants": {
+        "PM2.5": {
+          "sub": 345,
+          "subMin": 216,
+          "subMax": 411,
+          "averaging": "24-hour",
+          "impliedConc": 178.3,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 270,
+          "subMin": 174,
+          "subMax": 378,
+          "averaging": "24-hour",
+          "impliedConc": 320,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 25,
+          "subMin": 5,
+          "subMax": 59,
+          "averaging": "24-hour",
+          "impliedConc": 20,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 103,
+          "subMin": 70,
+          "subMax": 115,
+          "averaging": "8-hour",
+          "impliedConc": 2.3,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 23,
+          "subMin": 4,
+          "subMax": 72,
+          "averaging": "8-hour",
+          "impliedConc": 23,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        }
+      },
+      "stamp": {
+        "y": 2026,
+        "m": 12,
+        "d": 4,
+        "hh": 6,
+        "mi": 0,
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Vivek Vihar, Delhi - DPCC",
       "lat": 28.672342,
       "lng": 77.31526,
-      "aqi": 346,
+      "aqi": 343,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "OZONE",
         "PM2.5",
         "PM10",
+        "NO2",
         "NH3",
         "SO2",
-        "NO2",
-        "CO"
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
-        "OZONE": {
-          "sub": 1,
-          "subMin": 0,
-          "subMax": 3,
-          "averaging": "8-hour",
-          "impliedConc": 1,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM2.5": {
-          "sub": 346,
+          "sub": 343,
           "subMin": 239,
-          "subMax": 419,
+          "subMax": 418,
           "averaging": "24-hour",
-          "impliedConc": 179.6,
+          "impliedConc": 175.7,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "PM10": {
-          "sub": 222,
+          "sub": 217,
           "subMin": 147,
-          "subMax": 331,
+          "subMax": 312,
           "averaging": "24-hour",
-          "impliedConc": 272,
+          "impliedConc": 267,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 94,
+          "subMin": 55,
+          "subMax": 164,
+          "averaging": "24-hour",
+          "impliedConc": 75.2,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -1093,96 +1172,21 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "NO2": {
-          "sub": 94,
-          "subMin": 55,
-          "subMax": 164,
-          "averaging": "24-hour",
-          "impliedConc": 75.2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "CO": {
-          "sub": 76,
+          "sub": 69,
           "subMin": 24,
           "subMax": 104,
           "averaging": "8-hour",
-          "impliedConc": 1.6,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        }
-      },
-      "stamp": {
-        "y": 2026,
-        "m": 12,
-        "d": 4,
-        "hh": 5,
-        "mi": 0,
-        "raw": "04-12-2026 05:00:00"
-      }
-    },
-    {
-      "station": "Burari Crossing, Delhi - IITM",
-      "lat": 28.7256504,
-      "lng": 77.2011573,
-      "aqi": 344,
-      "band": "Very Poor",
-      "governing": "PM2.5",
-      "reported": [
-        "NO2",
-        "CO",
-        "OZONE",
-        "PM2.5",
-        "PM10"
-      ],
-      "notReported": [
-        "SO2",
-        "NH3",
-        "PB"
-      ],
-      "pollutants": {
-        "NO2": {
-          "sub": 24,
-          "subMin": 5,
-          "subMax": 59,
-          "averaging": "24-hour",
-          "impliedConc": 19.2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 108,
-          "subMin": 104,
-          "subMax": 115,
-          "averaging": "8-hour",
-          "impliedConc": 2.7,
+          "impliedConc": 1.4,
           "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
         "OZONE": {
-          "sub": 23,
-          "subMin": 4,
-          "subMax": 72,
+          "sub": 1,
+          "subMin": 0,
+          "subMax": 3,
           "averaging": "8-hour",
-          "impliedConc": 23,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 344,
-          "subMin": 216,
-          "subMax": 411,
-          "averaging": "24-hour",
-          "impliedConc": 177,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 269,
-          "subMin": 174,
-          "subMax": 378,
-          "averaging": "24-hour",
-          "impliedConc": 319,
+          "impliedConc": 1,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -1191,9 +1195,9 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -1206,11 +1210,11 @@
       "reported": [
         "PM2.5",
         "PM10",
-        "SO2",
-        "OZONE",
-        "CO",
         "NO2",
-        "NH3"
+        "NH3",
+        "SO2",
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
@@ -1234,39 +1238,12 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "SO2": {
-          "sub": 32,
-          "subMin": 21,
-          "subMax": 41,
-          "averaging": "24-hour",
-          "impliedConc": 25.6,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 5,
-          "subMin": 4,
-          "subMax": 6,
-          "averaging": "8-hour",
-          "impliedConc": 5,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 126,
-          "subMin": 112,
-          "subMax": 137,
-          "averaging": "8-hour",
-          "impliedConc": 4.1,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "NO2": {
-          "sub": 74,
+          "sub": 75,
           "subMin": 44,
           "subMax": 118,
           "averaging": "24-hour",
-          "impliedConc": 59.3,
+          "impliedConc": 60.1,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -1278,80 +1255,98 @@
           "impliedConc": 24,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
+        },
+        "SO2": {
+          "sub": 32,
+          "subMin": 21,
+          "subMax": 41,
+          "averaging": "24-hour",
+          "impliedConc": 25.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 123,
+          "subMin": 103,
+          "subMax": 137,
+          "averaging": "8-hour",
+          "impliedConc": 3.9,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 5,
+          "subMin": 4,
+          "subMax": 6,
+          "averaging": "8-hour",
+          "impliedConc": 5,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
         }
       },
       "stamp": {
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "IIT Delhi, Delhi - IITM",
       "lat": 28.54246,
       "lng": 77.191651,
-      "aqi": 337,
+      "aqi": 338,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
         "PM2.5",
-        "NO2",
         "PM10",
-        "CO",
-        "OZONE"
+        "NO2",
+        "CO"
       ],
       "notReported": [
+        "OZONE",
         "SO2",
         "NH3",
         "PB"
       ],
       "pollutants": {
         "PM2.5": {
-          "sub": 337,
+          "sub": 338,
           "subMin": 315,
           "subMax": 373,
           "averaging": "24-hour",
-          "impliedConc": 167.9,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 51,
-          "subMin": 13,
-          "subMax": 107,
-          "averaging": "24-hour",
-          "impliedConc": 41,
+          "impliedConc": 169.2,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "PM10": {
-          "sub": 239,
+          "sub": 241,
           "subMin": 184,
           "subMax": 369,
           "averaging": "24-hour",
-          "impliedConc": 289,
+          "impliedConc": 291,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 52,
+          "subMin": 13,
+          "subMax": 107,
+          "averaging": "24-hour",
+          "impliedConc": 41.8,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "CO": {
-          "sub": 90,
+          "sub": 87,
           "subMin": 82,
-          "subMax": 96,
+          "subMax": 91,
           "averaging": "8-hour",
           "impliedConc": 1.8,
           "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 6,
-          "subMin": 6,
-          "subMax": 7,
-          "averaging": "8-hour",
-          "impliedConc": 6,
-          "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
       },
@@ -1359,9 +1354,9 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -1372,33 +1367,33 @@
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "NH3",
         "PM2.5",
-        "NO2",
         "PM10",
-        "OZONE",
+        "NO2",
+        "NH3",
         "SO2",
-        "CO"
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
-        "NH3": {
-          "sub": 6,
-          "subMin": 5,
-          "subMax": 7,
-          "averaging": "24-hour",
-          "impliedConc": 24,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM2.5": {
           "sub": 337,
           "subMin": 203,
           "subMax": 407,
           "averaging": "24-hour",
           "impliedConc": 167.9,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 232,
+          "subMin": 119,
+          "subMax": 428,
+          "averaging": "24-hour",
+          "impliedConc": 282,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -1411,13 +1406,31 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "PM10": {
-          "sub": 231,
-          "subMin": 119,
-          "subMax": 428,
+        "NH3": {
+          "sub": 6,
+          "subMin": 5,
+          "subMax": 7,
           "averaging": "24-hour",
-          "impliedConc": 281,
+          "impliedConc": 24,
           "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "SO2": {
+          "sub": 12,
+          "subMin": 2,
+          "subMax": 27,
+          "averaging": "24-hour",
+          "impliedConc": 9.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 78,
+          "subMin": 54,
+          "subMax": 108,
+          "averaging": "8-hour",
+          "impliedConc": 1.6,
+          "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
         "OZONE": {
@@ -1428,88 +1441,43 @@
           "impliedConc": 3,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
-        },
-        "SO2": {
-          "sub": 13,
-          "subMin": 2,
-          "subMax": 27,
-          "averaging": "24-hour",
-          "impliedConc": 10.4,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 82,
-          "subMin": 54,
-          "subMax": 108,
-          "averaging": "8-hour",
-          "impliedConc": 1.7,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
         }
       },
       "stamp": {
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Bawana, Delhi - DPCC",
       "lat": 28.7762,
       "lng": 77.051074,
-      "aqi": 335,
+      "aqi": 334,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "NO2",
-        "SO2",
-        "OZONE",
         "PM2.5",
         "PM10",
+        "NO2",
         "NH3",
-        "CO"
+        "SO2",
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
-        "NO2": {
-          "sub": 44,
-          "subMin": 12,
-          "subMax": 83,
-          "averaging": "24-hour",
-          "impliedConc": 35.2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "SO2": {
-          "sub": 14,
-          "subMin": 9,
-          "subMax": 27,
-          "averaging": "24-hour",
-          "impliedConc": 11.2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 6,
-          "subMin": 5,
-          "subMax": 7,
-          "averaging": "8-hour",
-          "impliedConc": 6,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM2.5": {
-          "sub": 335,
+          "sub": 334,
           "subMin": 230,
           "subMax": 405,
           "averaging": "24-hour",
-          "impliedConc": 165.3,
+          "impliedConc": 164,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -1522,6 +1490,15 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
+        "NO2": {
+          "sub": 44,
+          "subMin": 12,
+          "subMax": 83,
+          "averaging": "24-hour",
+          "impliedConc": 35.2,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "NH3": {
           "sub": 9,
           "subMin": 8,
@@ -1531,13 +1508,31 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
+        "SO2": {
+          "sub": 14,
+          "subMin": 9,
+          "subMax": 27,
+          "averaging": "24-hour",
+          "impliedConc": 11.2,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "CO": {
-          "sub": 86,
-          "subMin": 66,
+          "sub": 81,
+          "subMin": 65,
           "subMax": 110,
           "averaging": "8-hour",
           "impliedConc": 1.7,
           "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 6,
+          "subMin": 5,
+          "subMax": 7,
+          "averaging": "8-hour",
+          "impliedConc": 6,
+          "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
       },
@@ -1545,9 +1540,9 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -1558,42 +1553,24 @@
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
+        "PM2.5",
+        "PM10",
+        "NO2",
         "NH3",
         "SO2",
-        "OZONE",
-        "PM10",
-        "CO",
-        "PM2.5",
-        "NO2"
+        "CO"
       ],
       "notReported": [
+        "OZONE",
         "PB"
       ],
       "pollutants": {
-        "NH3": {
-          "sub": 11,
-          "subMin": 7,
-          "subMax": 14,
+        "PM2.5": {
+          "sub": 334,
+          "subMin": 253,
+          "subMax": 426,
           "averaging": "24-hour",
-          "impliedConc": 44,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "SO2": {
-          "sub": 36,
-          "subMin": 10,
-          "subMax": 100,
-          "averaging": "24-hour",
-          "impliedConc": 28.8,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 3,
-          "subMin": 3,
-          "subMax": 4,
-          "averaging": "8-hour",
-          "impliedConc": 3,
+          "impliedConc": 164,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -1606,31 +1583,40 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "CO": {
-          "sub": 125,
-          "subMin": 89,
-          "subMax": 143,
-          "averaging": "8-hour",
-          "impliedConc": 4,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 334,
-          "subMin": 253,
-          "subMax": 426,
-          "averaging": "24-hour",
-          "impliedConc": 164,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "NO2": {
-          "sub": 61,
+          "sub": 62,
           "subMin": 27,
           "subMax": 129,
           "averaging": "24-hour",
-          "impliedConc": 49,
+          "impliedConc": 49.8,
           "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NH3": {
+          "sub": 11,
+          "subMin": 7,
+          "subMax": 14,
+          "averaging": "24-hour",
+          "impliedConc": 44,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "SO2": {
+          "sub": 35,
+          "subMin": 10,
+          "subMax": 100,
+          "averaging": "24-hour",
+          "impliedConc": 28,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 121,
+          "subMin": 89,
+          "subMax": 143,
+          "averaging": "8-hour",
+          "impliedConc": 3.7,
+          "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         }
       },
@@ -1638,9 +1624,9 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -1653,10 +1639,10 @@
       "reported": [
         "PM2.5",
         "PM10",
-        "CO",
-        "SO2",
         "NO2",
         "NH3",
+        "SO2",
+        "CO",
         "OZONE"
       ],
       "notReported": [
@@ -1673,21 +1659,30 @@
           "concBasis": "implied-from-subindex"
         },
         "PM10": {
-          "sub": 230,
+          "sub": 229,
           "subMin": 145,
           "subMax": 328,
           "averaging": "24-hour",
-          "impliedConc": 280,
+          "impliedConc": 279,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "CO": {
-          "sub": 117,
-          "subMin": 95,
-          "subMax": 132,
-          "averaging": "8-hour",
-          "impliedConc": 3.4,
-          "impliedUnit": "mg/m³",
+        "NO2": {
+          "sub": 95,
+          "subMin": 50,
+          "subMax": 154,
+          "averaging": "24-hour",
+          "impliedConc": 76,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NH3": {
+          "sub": 8,
+          "subMin": 2,
+          "subMax": 12,
+          "averaging": "24-hour",
+          "impliedConc": 32,
+          "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "SO2": {
@@ -1699,22 +1694,13 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "NO2": {
-          "sub": 94,
-          "subMin": 50,
-          "subMax": 154,
-          "averaging": "24-hour",
-          "impliedConc": 75.2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NH3": {
-          "sub": 8,
-          "subMin": 2,
-          "subMax": 12,
-          "averaging": "24-hour",
-          "impliedConc": 32,
-          "impliedUnit": "µg/m³",
+        "CO": {
+          "sub": 113,
+          "subMin": 84,
+          "subMax": 132,
+          "averaging": "8-hour",
+          "impliedConc": 3.1,
+          "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
         "OZONE": {
@@ -1731,73 +1717,121 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
+      }
+    },
+    {
+      "station": "IMD Lodhi Road, Delhi - IITM",
+      "lat": 28.595528,
+      "lng": 77.225749,
+      "aqi": 326,
+      "band": "Very Poor",
+      "governing": "PM2.5",
+      "reported": [
+        "PM2.5",
+        "PM10",
+        "NO2",
+        "CO",
+        "OZONE"
+      ],
+      "notReported": [
+        "SO2",
+        "NH3",
+        "PB"
+      ],
+      "pollutants": {
+        "PM2.5": {
+          "sub": 326,
+          "subMin": 303,
+          "subMax": 376,
+          "averaging": "24-hour",
+          "impliedConc": 153.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 177,
+          "subMin": 156,
+          "subMax": 195,
+          "averaging": "24-hour",
+          "impliedConc": 215.4,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 35,
+          "subMin": 17,
+          "subMax": 83,
+          "averaging": "24-hour",
+          "impliedConc": 28,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 96,
+          "subMin": 88,
+          "subMax": 101,
+          "averaging": "8-hour",
+          "impliedConc": 1.9,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 9,
+          "subMin": 6,
+          "subMax": 11,
+          "averaging": "8-hour",
+          "impliedConc": 9,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        }
+      },
+      "stamp": {
+        "y": 2026,
+        "m": 12,
+        "d": 4,
+        "hh": 6,
+        "mi": 0,
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Rohini, Delhi - DPCC",
       "lat": 28.732528,
       "lng": 77.11992,
-      "aqi": 327,
+      "aqi": 325,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "NH3",
-        "CO",
-        "OZONE",
         "PM2.5",
         "PM10",
         "NO2",
-        "SO2"
+        "NH3",
+        "SO2",
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
-        "NH3": {
-          "sub": 15,
-          "subMin": 13,
-          "subMax": 16,
-          "averaging": "24-hour",
-          "impliedConc": 60,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 141,
-          "subMin": 110,
-          "subMax": 174,
-          "averaging": "8-hour",
-          "impliedConc": 5.3,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 6,
-          "subMin": 5,
-          "subMax": 6,
-          "averaging": "8-hour",
-          "impliedConc": 6,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM2.5": {
-          "sub": 327,
+          "sub": 325,
           "subMin": 220,
           "subMax": 409,
           "averaging": "24-hour",
-          "impliedConc": 154.9,
+          "impliedConc": 152.3,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "PM10": {
-          "sub": 226,
+          "sub": 225,
           "subMin": 127,
           "subMax": 413,
           "averaging": "24-hour",
-          "impliedConc": 276,
+          "impliedConc": 275,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -1810,6 +1844,15 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
+        "NH3": {
+          "sub": 15,
+          "subMin": 13,
+          "subMax": 16,
+          "averaging": "24-hour",
+          "impliedConc": 60,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "SO2": {
           "sub": 11,
           "subMin": 7,
@@ -1818,173 +1861,23 @@
           "impliedConc": 8.8,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
-        }
-      },
-      "stamp": {
-        "y": 2026,
-        "m": 12,
-        "d": 4,
-        "hh": 5,
-        "mi": 0,
-        "raw": "04-12-2026 05:00:00"
-      }
-    },
-    {
-      "station": "IMD Lodhi Road, Delhi - IITM",
-      "lat": 28.595528,
-      "lng": 77.225749,
-      "aqi": 325,
-      "band": "Very Poor",
-      "governing": "PM2.5",
-      "reported": [
-        "OZONE",
-        "PM10",
-        "CO",
-        "PM2.5",
-        "NO2"
-      ],
-      "notReported": [
-        "SO2",
-        "NH3",
-        "PB"
-      ],
-      "pollutants": {
-        "OZONE": {
-          "sub": 8,
-          "subMin": 6,
-          "subMax": 10,
-          "averaging": "8-hour",
-          "impliedConc": 8,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 176,
-          "subMin": 156,
-          "subMax": 195,
-          "averaging": "24-hour",
-          "impliedConc": 213.9,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
         },
         "CO": {
-          "sub": 97,
-          "subMin": 88,
-          "subMax": 101,
+          "sub": 133,
+          "subMin": 108,
+          "subMax": 168,
           "averaging": "8-hour",
-          "impliedConc": 1.9,
+          "impliedConc": 4.7,
           "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "PM2.5": {
-          "sub": 325,
-          "subMin": 303,
-          "subMax": 376,
-          "averaging": "24-hour",
-          "impliedConc": 152.3,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 35,
-          "subMin": 12,
-          "subMax": 83,
-          "averaging": "24-hour",
-          "impliedConc": 28,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        }
-      },
-      "stamp": {
-        "y": 2026,
-        "m": 12,
-        "d": 4,
-        "hh": 5,
-        "mi": 0,
-        "raw": "04-12-2026 05:00:00"
-      }
-    },
-    {
-      "station": "Alipur, Delhi - DPCC",
-      "lat": 28.815329,
-      "lng": 77.15301,
-      "aqi": 325,
-      "band": "Very Poor",
-      "governing": "PM2.5",
-      "reported": [
-        "SO2",
-        "PM2.5",
-        "NH3",
-        "OZONE",
-        "PM10",
-        "NO2",
-        "CO"
-      ],
-      "notReported": [
-        "PB"
-      ],
-      "pollutants": {
-        "SO2": {
-          "sub": 13,
-          "subMin": 9,
-          "subMax": 17,
-          "averaging": "24-hour",
-          "impliedConc": 10.4,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 325,
-          "subMin": 213,
-          "subMax": 426,
-          "averaging": "24-hour",
-          "impliedConc": 152.3,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NH3": {
-          "sub": 10,
-          "subMin": 8,
-          "subMax": 12,
-          "averaging": "24-hour",
-          "impliedConc": 40,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "OZONE": {
-          "sub": 5,
-          "subMin": 4,
-          "subMax": 10,
+          "sub": 6,
+          "subMin": 5,
+          "subMax": 6,
           "averaging": "8-hour",
-          "impliedConc": 5,
+          "impliedConc": 6,
           "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 225,
-          "subMin": 133,
-          "subMax": 446,
-          "averaging": "24-hour",
-          "impliedConc": 275,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 53,
-          "subMin": 30,
-          "subMax": 96,
-          "averaging": "24-hour",
-          "impliedConc": 42.6,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 100,
-          "subMin": 73,
-          "subMax": 132,
-          "averaging": "8-hour",
-          "impliedConc": 2,
-          "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         }
       },
@@ -1992,23 +1885,23 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "R K Puram, Delhi - DPCC",
       "lat": 28.563262,
       "lng": 77.186937,
-      "aqi": 324,
+      "aqi": 325,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "NO2",
-        "NH3",
         "PM2.5",
         "PM10",
+        "NO2",
+        "NH3",
         "SO2",
         "CO"
       ],
@@ -2017,6 +1910,24 @@
         "PB"
       ],
       "pollutants": {
+        "PM2.5": {
+          "sub": 325,
+          "subMin": 187,
+          "subMax": 440,
+          "averaging": "24-hour",
+          "impliedConc": 152.3,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 186,
+          "subMin": 131,
+          "subMax": 318,
+          "averaging": "24-hour",
+          "impliedConc": 228.9,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "NO2": {
           "sub": 73,
           "subMin": 44,
@@ -2035,24 +1946,6 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "PM2.5": {
-          "sub": 324,
-          "subMin": 187,
-          "subMax": 440,
-          "averaging": "24-hour",
-          "impliedConc": 151,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 185,
-          "subMin": 131,
-          "subMax": 318,
-          "averaging": "24-hour",
-          "impliedConc": 227.4,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "SO2": {
           "sub": 11,
           "subMin": 8,
@@ -2063,11 +1956,11 @@
           "concBasis": "implied-from-subindex"
         },
         "CO": {
-          "sub": 124,
-          "subMin": 103,
-          "subMax": 152,
+          "sub": 115,
+          "subMin": 84,
+          "subMax": 146,
           "averaging": "8-hour",
-          "impliedConc": 3.9,
+          "impliedConc": 3.2,
           "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -2076,9 +1969,102 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
+      }
+    },
+    {
+      "station": "Alipur, Delhi - DPCC",
+      "lat": 28.815329,
+      "lng": 77.15301,
+      "aqi": 324,
+      "band": "Very Poor",
+      "governing": "PM2.5",
+      "reported": [
+        "PM2.5",
+        "PM10",
+        "NO2",
+        "NH3",
+        "SO2",
+        "CO",
+        "OZONE"
+      ],
+      "notReported": [
+        "PB"
+      ],
+      "pollutants": {
+        "PM2.5": {
+          "sub": 324,
+          "subMin": 213,
+          "subMax": 426,
+          "averaging": "24-hour",
+          "impliedConc": 151,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 226,
+          "subMin": 133,
+          "subMax": 446,
+          "averaging": "24-hour",
+          "impliedConc": 276,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 54,
+          "subMin": 30,
+          "subMax": 96,
+          "averaging": "24-hour",
+          "impliedConc": 43.4,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NH3": {
+          "sub": 10,
+          "subMin": 8,
+          "subMax": 12,
+          "averaging": "24-hour",
+          "impliedConc": 40,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "SO2": {
+          "sub": 13,
+          "subMin": 9,
+          "subMax": 17,
+          "averaging": "24-hour",
+          "impliedConc": 10.4,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 101,
+          "subMin": 85,
+          "subMax": 132,
+          "averaging": "8-hour",
+          "impliedConc": 2.1,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 4,
+          "subMin": 4,
+          "subMax": 5,
+          "averaging": "8-hour",
+          "impliedConc": 4,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        }
+      },
+      "stamp": {
+        "y": 2026,
+        "m": 12,
+        "d": 4,
+        "hh": 6,
+        "mi": 0,
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -2089,27 +2075,18 @@
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "OZONE",
         "PM2.5",
+        "PM10",
         "NO2",
+        "NH3",
         "SO2",
         "CO",
-        "PM10",
-        "NH3"
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
-        "OZONE": {
-          "sub": 11,
-          "subMin": 10,
-          "subMax": 12,
-          "averaging": "8-hour",
-          "impliedConc": 11,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM2.5": {
           "sub": 324,
           "subMin": 193,
@@ -2119,12 +2096,30 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "NO2": {
-          "sub": 119,
-          "subMin": 49,
-          "subMax": 329,
+        "PM10": {
+          "sub": 265,
+          "subMin": 164,
+          "subMax": 410,
           "averaging": "24-hour",
-          "impliedConc": 99,
+          "impliedConc": 315,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 108,
+          "subMin": 49,
+          "subMax": 317,
+          "averaging": "24-hour",
+          "impliedConc": 88,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NH3": {
+          "sub": 11,
+          "subMin": 8,
+          "subMax": 15,
+          "averaging": "24-hour",
+          "impliedConc": 44,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -2138,29 +2133,20 @@
           "concBasis": "implied-from-subindex"
         },
         "CO": {
-          "sub": 43,
+          "sub": 46,
           "subMin": 27,
-          "subMax": 56,
+          "subMax": 63,
           "averaging": "8-hour",
           "impliedConc": 0.9,
           "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "PM10": {
-          "sub": 265,
-          "subMin": 164,
-          "subMax": 410,
-          "averaging": "24-hour",
-          "impliedConc": 315,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NH3": {
-          "sub": 11,
-          "subMin": 8,
-          "subMax": 15,
-          "averaging": "24-hour",
-          "impliedConc": 44,
+        "OZONE": {
+          "sub": 14,
+          "subMin": 10,
+          "subMax": 36,
+          "averaging": "8-hour",
+          "impliedConc": 14,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -2169,55 +2155,55 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Wazirpur, Delhi - DPCC",
       "lat": 28.699793,
       "lng": 77.165453,
-      "aqi": 324,
+      "aqi": 323,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
+        "PM2.5",
         "PM10",
         "NO2",
-        "OZONE",
         "NH3",
+        "SO2",
         "CO",
-        "PM2.5",
-        "SO2"
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
+        "PM2.5": {
+          "sub": 323,
+          "subMin": 230,
+          "subMax": 368,
+          "averaging": "24-hour",
+          "impliedConc": 149.7,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "PM10": {
-          "sub": 272,
+          "sub": 269,
           "subMin": 157,
           "subMax": 459,
           "averaging": "24-hour",
-          "impliedConc": 322,
+          "impliedConc": 319,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "NO2": {
-          "sub": 115,
+          "sub": 116,
           "subMin": 56,
           "subMax": 193,
           "averaging": "24-hour",
-          "impliedConc": 95,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 12,
-          "subMin": 11,
-          "subMax": 13,
-          "averaging": "8-hour",
-          "impliedConc": 12,
+          "impliedConc": 96,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -2230,24 +2216,6 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "CO": {
-          "sub": 116,
-          "subMin": 82,
-          "subMax": 131,
-          "averaging": "8-hour",
-          "impliedConc": 3.3,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 324,
-          "subMin": 230,
-          "subMax": 368,
-          "averaging": "24-hour",
-          "impliedConc": 151,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "SO2": {
           "sub": 8,
           "subMin": 4,
@@ -2256,70 +2224,79 @@
           "impliedConc": 6.4,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 109,
+          "subMin": 70,
+          "subMax": 131,
+          "averaging": "8-hour",
+          "impliedConc": 2.7,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 12,
+          "subMin": 11,
+          "subMax": 13,
+          "averaging": "8-hour",
+          "impliedConc": 12,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
         }
       },
       "stamp": {
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "NIH Narela, Delhi - DPCC",
       "lat": 28.858447,
       "lng": 77.095248,
-      "aqi": 324,
+      "aqi": 323,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
         "PM2.5",
-        "NO2",
-        "OZONE",
         "PM10",
+        "NO2",
         "NH3",
         "SO2",
-        "CO"
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
         "PM2.5": {
-          "sub": 324,
+          "sub": 323,
           "subMin": 288,
           "subMax": 357,
           "averaging": "24-hour",
-          "impliedConc": 151,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 72,
-          "subMin": 46,
-          "subMax": 97,
-          "averaging": "24-hour",
-          "impliedConc": 57.7,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 12,
-          "subMin": 9,
-          "subMax": 17,
-          "averaging": "8-hour",
-          "impliedConc": 12,
+          "impliedConc": 149.7,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "PM10": {
-          "sub": 188,
+          "sub": 187,
           "subMin": 139,
           "subMax": 234,
           "averaging": "24-hour",
-          "impliedConc": 231.9,
+          "impliedConc": 230.4,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 71,
+          "subMin": 46,
+          "subMax": 97,
+          "averaging": "24-hour",
+          "impliedConc": 56.9,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -2342,12 +2319,21 @@
           "concBasis": "implied-from-subindex"
         },
         "CO": {
-          "sub": 151,
-          "subMin": 1,
+          "sub": 179,
+          "subMin": 169,
           "subMax": 195,
           "averaging": "8-hour",
-          "impliedConc": 6.1,
+          "impliedConc": 8.3,
           "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 11,
+          "subMin": 6,
+          "subMax": 17,
+          "averaging": "8-hour",
+          "impliedConc": 11,
+          "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
       },
@@ -2355,9 +2341,9 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -2369,12 +2355,12 @@
       "governing": "PM2.5",
       "reported": [
         "PM2.5",
-        "NO2",
-        "CO",
-        "OZONE",
         "PM10",
+        "NO2",
         "NH3",
-        "SO2"
+        "SO2",
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
@@ -2389,48 +2375,30 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
+        "PM10": {
+          "sub": 278,
+          "subMin": 141,
+          "subMax": 382,
+          "averaging": "24-hour",
+          "impliedConc": 328,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "NO2": {
-          "sub": 65,
+          "sub": 62,
           "subMin": 21,
           "subMax": 143,
           "averaging": "24-hour",
-          "impliedConc": 52.1,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 118,
-          "subMin": 105,
-          "subMax": 140,
-          "averaging": "8-hour",
-          "impliedConc": 3.5,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 1,
-          "subMin": 0,
-          "subMax": 2,
-          "averaging": "8-hour",
-          "impliedConc": 1,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 280,
-          "subMin": 141,
-          "subMax": 390,
-          "averaging": "24-hour",
-          "impliedConc": 330,
+          "impliedConc": 49.8,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "NH3": {
-          "sub": 24,
+          "sub": 22,
           "subMin": 4,
           "subMax": 50,
           "averaging": "24-hour",
-          "impliedConc": 96,
+          "impliedConc": 88,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -2442,88 +2410,22 @@
           "impliedConc": 17.6,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
-        }
-      },
-      "stamp": {
-        "y": 2026,
-        "m": 12,
-        "d": 4,
-        "hh": 5,
-        "mi": 0,
-        "raw": "04-12-2026 05:00:00"
-      }
-    },
-    {
-      "station": "Chhawla, Delhi-DPCC",
-      "lat": 28.553573,
-      "lng": 76.993845,
-      "aqi": 322,
-      "band": "Very Poor",
-      "governing": "PM2.5",
-      "reported": [
-        "NH3",
-        "CO",
-        "PM2.5",
-        "NO2",
-        "SO2",
-        "PM10"
-      ],
-      "notReported": [
-        "OZONE",
-        "PB"
-      ],
-      "pollutants": {
-        "NH3": {
-          "sub": 7,
-          "subMin": 6,
-          "subMax": 9,
-          "averaging": "24-hour",
-          "impliedConc": 28,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
         },
         "CO": {
-          "sub": 97,
-          "subMin": 87,
-          "subMax": 105,
+          "sub": 116,
+          "subMin": 104,
+          "subMax": 140,
           "averaging": "8-hour",
-          "impliedConc": 1.9,
+          "impliedConc": 3.3,
           "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "PM2.5": {
-          "sub": 322,
-          "subMin": 273,
-          "subMax": 353,
-          "averaging": "24-hour",
-          "impliedConc": 148.4,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 27,
-          "subMin": 19,
-          "subMax": 41,
-          "averaging": "24-hour",
-          "impliedConc": 21.6,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "SO2": {
-          "sub": 4,
-          "subMin": 4,
-          "subMax": 5,
-          "averaging": "24-hour",
-          "impliedConc": 3.2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 317,
-          "subMin": 257,
-          "subMax": 393,
-          "averaging": "24-hour",
-          "impliedConc": 363.8,
+        "OZONE": {
+          "sub": 1,
+          "subMin": 0,
+          "subMax": 2,
+          "averaging": "8-hour",
+          "impliedConc": 1,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -2532,55 +2434,55 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Dr. Karni Singh Shooting Range, Delhi - DPCC",
       "lat": 28.498571,
       "lng": 77.26484,
-      "aqi": 316,
+      "aqi": 319,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
+        "PM2.5",
         "PM10",
-        "SO2",
         "NO2",
         "NH3",
+        "SO2",
         "CO",
-        "OZONE",
-        "PM2.5"
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
-        "PM10": {
-          "sub": 171,
-          "subMin": 124,
-          "subMax": 263,
+        "PM2.5": {
+          "sub": 319,
+          "subMin": 260,
+          "subMax": 365,
           "averaging": "24-hour",
-          "impliedConc": 206.4,
+          "impliedConc": 144.5,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "SO2": {
-          "sub": 5,
-          "subMin": 0,
-          "subMax": 13,
+        "PM10": {
+          "sub": 174,
+          "subMin": 127,
+          "subMax": 263,
           "averaging": "24-hour",
-          "impliedConc": 4,
+          "impliedConc": 210.9,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "NO2": {
-          "sub": 61,
-          "subMin": 32,
+          "sub": 62,
+          "subMin": 33,
           "subMax": 83,
           "averaging": "24-hour",
-          "impliedConc": 49,
+          "impliedConc": 49.8,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -2593,30 +2495,30 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
+        "SO2": {
+          "sub": 5,
+          "subMin": 0,
+          "subMax": 13,
+          "averaging": "24-hour",
+          "impliedConc": 4,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "CO": {
-          "sub": 103,
-          "subMin": 94,
+          "sub": 100,
+          "subMin": 90,
           "subMax": 110,
           "averaging": "8-hour",
-          "impliedConc": 2.3,
+          "impliedConc": 2,
           "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
         "OZONE": {
-          "sub": 2,
+          "sub": 1,
           "subMin": 1,
-          "subMax": 4,
+          "subMax": 3,
           "averaging": "8-hour",
-          "impliedConc": 2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 316,
-          "subMin": 260,
-          "subMax": 365,
-          "averaging": "24-hour",
-          "impliedConc": 140.5,
+          "impliedConc": 1,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -2625,37 +2527,148 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
+      }
+    },
+    {
+      "station": "Chhawla, Delhi-DPCC",
+      "lat": 28.553573,
+      "lng": 76.993845,
+      "aqi": 319,
+      "band": "Very Poor",
+      "governing": "PM2.5",
+      "reported": [
+        "PM2.5",
+        "PM10",
+        "NO2",
+        "NH3",
+        "SO2",
+        "CO",
+        "OZONE"
+      ],
+      "notReported": [
+        "PB"
+      ],
+      "pollutants": {
+        "PM2.5": {
+          "sub": 319,
+          "subMin": 249,
+          "subMax": 353,
+          "averaging": "24-hour",
+          "impliedConc": 144.5,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 315,
+          "subMin": 257,
+          "subMax": 393,
+          "averaging": "24-hour",
+          "impliedConc": 362.2,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 27,
+          "subMin": 19,
+          "subMax": 41,
+          "averaging": "24-hour",
+          "impliedConc": 21.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NH3": {
+          "sub": 7,
+          "subMin": 6,
+          "subMax": 9,
+          "averaging": "24-hour",
+          "impliedConc": 28,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "SO2": {
+          "sub": 4,
+          "subMin": 4,
+          "subMax": 5,
+          "averaging": "24-hour",
+          "impliedConc": 3.2,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 96,
+          "subMin": 87,
+          "subMax": 105,
+          "averaging": "8-hour",
+          "impliedConc": 1.9,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 61,
+          "subMin": 60,
+          "subMax": 62,
+          "averaging": "8-hour",
+          "impliedConc": 61,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        }
+      },
+      "stamp": {
+        "y": 2026,
+        "m": 12,
+        "d": 4,
+        "hh": 6,
+        "mi": 0,
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Talkatora Garden, Delhi - DPCC",
       "lat": 28.62181,
       "lng": 77.1944633,
-      "aqi": 315,
+      "aqi": 316,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "OZONE",
+        "PM2.5",
+        "PM10",
+        "NO2",
         "NH3",
         "SO2",
-        "NO2",
         "CO",
-        "PM2.5",
-        "PM10"
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
-        "OZONE": {
-          "sub": 2,
-          "subMin": 1,
-          "subMax": 2,
-          "averaging": "8-hour",
-          "impliedConc": 2,
+        "PM2.5": {
+          "sub": 316,
+          "subMin": 268,
+          "subMax": 348,
+          "averaging": "24-hour",
+          "impliedConc": 140.5,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 173,
+          "subMin": 139,
+          "subMax": 206,
+          "averaging": "24-hour",
+          "impliedConc": 209.4,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 30,
+          "subMin": 17,
+          "subMax": 54,
+          "averaging": "24-hour",
+          "impliedConc": 24,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -2677,39 +2690,21 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "NO2": {
-          "sub": 30,
-          "subMin": 17,
-          "subMax": 54,
-          "averaging": "24-hour",
-          "impliedConc": 24,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "CO": {
-          "sub": 104,
-          "subMin": 93,
+          "sub": 107,
+          "subMin": 102,
           "subMax": 115,
           "averaging": "8-hour",
-          "impliedConc": 2.3,
+          "impliedConc": 2.6,
           "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "PM2.5": {
-          "sub": 315,
-          "subMin": 268,
-          "subMax": 344,
-          "averaging": "24-hour",
-          "impliedConc": 139.2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 172,
-          "subMin": 139,
-          "subMax": 200,
-          "averaging": "24-hour",
-          "impliedConc": 207.9,
+        "OZONE": {
+          "sub": 2,
+          "subMin": 1,
+          "subMax": 2,
+          "averaging": "8-hour",
+          "impliedConc": 2,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -2718,37 +2713,37 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Ghummanhera, Delhi-DPCC",
       "lat": 28.534762,
       "lng": 76.91609,
-      "aqi": 314,
+      "aqi": 315,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "OZONE",
-        "PM10",
-        "SO2",
         "PM2.5",
-        "CO",
+        "PM10",
         "NO2",
-        "NH3"
+        "NH3",
+        "SO2",
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
-        "OZONE": {
-          "sub": 1,
-          "subMin": 0,
-          "subMax": 2,
-          "averaging": "8-hour",
-          "impliedConc": 1,
+        "PM2.5": {
+          "sub": 315,
+          "subMin": 288,
+          "subMax": 332,
+          "averaging": "24-hour",
+          "impliedConc": 139.2,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -2761,39 +2756,12 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "SO2": {
-          "sub": 4,
-          "subMin": 3,
-          "subMax": 5,
-          "averaging": "24-hour",
-          "impliedConc": 3.2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 314,
-          "subMin": 288,
-          "subMax": 332,
-          "averaging": "24-hour",
-          "impliedConc": 137.9,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 152,
-          "subMin": 142,
-          "subMax": 164,
-          "averaging": "8-hour",
-          "impliedConc": 6.2,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "NO2": {
-          "sub": 73,
+          "sub": 74,
           "subMin": 34,
           "subMax": 132,
           "averaging": "24-hour",
-          "impliedConc": 58.5,
+          "impliedConc": 59.3,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -2805,15 +2773,42 @@
           "impliedConc": 96,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
+        },
+        "SO2": {
+          "sub": 4,
+          "subMin": 3,
+          "subMax": 5,
+          "averaging": "24-hour",
+          "impliedConc": 3.2,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 151,
+          "subMin": 142,
+          "subMax": 164,
+          "averaging": "8-hour",
+          "impliedConc": 6.1,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 1,
+          "subMin": 0,
+          "subMax": 2,
+          "averaging": "8-hour",
+          "impliedConc": 1,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
         }
       },
       "stamp": {
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -2824,51 +2819,24 @@
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "SO2",
         "PM2.5",
-        "OZONE",
-        "NO2",
         "PM10",
+        "NO2",
         "NH3",
-        "CO"
+        "SO2",
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
-        "SO2": {
-          "sub": 6,
-          "subMin": 1,
-          "subMax": 63,
-          "averaging": "24-hour",
-          "impliedConc": 4.8,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM2.5": {
           "sub": 311,
           "subMin": 187,
           "subMax": 373,
           "averaging": "24-hour",
           "impliedConc": 134,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 7,
-          "subMin": 3,
-          "subMax": 10,
-          "averaging": "8-hour",
-          "impliedConc": 7,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 27,
-          "subMin": 10,
-          "subMax": 42,
-          "averaging": "24-hour",
-          "impliedConc": 21.6,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -2881,6 +2849,15 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
+        "NO2": {
+          "sub": 27,
+          "subMin": 10,
+          "subMax": 42,
+          "averaging": "24-hour",
+          "impliedConc": 21.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "NH3": {
           "sub": 7,
           "subMin": 6,
@@ -2890,198 +2867,30 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
+        "SO2": {
+          "sub": 6,
+          "subMin": 1,
+          "subMax": 63,
+          "averaging": "24-hour",
+          "impliedConc": 4.8,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "CO": {
-          "sub": 90,
+          "sub": 87,
           "subMin": 67,
           "subMax": 118,
           "averaging": "8-hour",
           "impliedConc": 1.8,
           "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
-        }
-      },
-      "stamp": {
-        "y": 2026,
-        "m": 12,
-        "d": 4,
-        "hh": 5,
-        "mi": 0,
-        "raw": "04-12-2026 05:00:00"
-      }
-    },
-    {
-      "station": "Ghoga, Delhi-DPCC",
-      "lat": 28.818435,
-      "lng": 77.057932,
-      "aqi": 311,
-      "band": "Very Poor",
-      "governing": "PM10",
-      "reported": [
-        "PM10",
-        "NO2",
-        "NH3",
-        "OZONE",
-        "SO2",
-        "PM2.5",
-        "CO"
-      ],
-      "notReported": [
-        "PB"
-      ],
-      "pollutants": {
-        "PM10": {
-          "sub": 311,
-          "subMin": 113,
-          "subMax": 500,
-          "averaging": "24-hour",
-          "impliedConc": 359,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 43,
-          "subMin": 7,
-          "subMax": 97,
-          "averaging": "24-hour",
-          "impliedConc": 34.4,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NH3": {
-          "sub": 14,
-          "subMin": 5,
-          "subMax": 23,
-          "averaging": "24-hour",
-          "impliedConc": 56,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
         },
         "OZONE": {
-          "sub": 2,
-          "subMin": 1,
-          "subMax": 3,
+          "sub": 7,
+          "subMin": 3,
+          "subMax": 10,
           "averaging": "8-hour",
-          "impliedConc": 2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "SO2": {
-          "sub": 12,
-          "subMin": 7,
-          "subMax": 24,
-          "averaging": "24-hour",
-          "impliedConc": 9.6,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 274,
-          "subMin": 221,
-          "subMax": 329,
-          "averaging": "24-hour",
-          "impliedConc": 112.4,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 54,
-          "subMin": 50,
-          "subMax": 59,
-          "averaging": "8-hour",
-          "impliedConc": 1.2,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        }
-      },
-      "stamp": {
-        "y": 2026,
-        "m": 12,
-        "d": 4,
-        "hh": 5,
-        "mi": 0,
-        "raw": "04-12-2026 05:00:00"
-      }
-    },
-    {
-      "station": "Dwarka-Sector 8, Delhi - DPCC ",
-      "lat": 28.5710274,
-      "lng": 77.0719006,
-      "aqi": 310,
-      "band": "Very Poor",
-      "governing": "PM2.5",
-      "reported": [
-        "NO2",
-        "OZONE",
-        "NH3",
-        "PM10",
-        "CO",
-        "PM2.5",
-        "SO2"
-      ],
-      "notReported": [
-        "PB"
-      ],
-      "pollutants": {
-        "NO2": {
-          "sub": 82,
-          "subMin": 35,
-          "subMax": 123,
-          "averaging": "24-hour",
-          "impliedConc": 65.7,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 3,
-          "subMin": 2,
-          "subMax": 3,
-          "averaging": "8-hour",
-          "impliedConc": 3,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NH3": {
-          "sub": 16,
-          "subMin": 13,
-          "subMax": 19,
-          "averaging": "24-hour",
-          "impliedConc": 64,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 188,
-          "subMin": 129,
-          "subMax": 250,
-          "averaging": "24-hour",
-          "impliedConc": 231.9,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 126,
-          "subMin": 71,
-          "subMax": 170,
-          "averaging": "8-hour",
-          "impliedConc": 4.1,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 310,
-          "subMin": 237,
-          "subMax": 346,
-          "averaging": "24-hour",
-          "impliedConc": 132.7,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "SO2": {
-          "sub": 16,
-          "subMin": 12,
-          "subMax": 20,
-          "averaging": "24-hour",
-          "impliedConc": 12.8,
+          "impliedConc": 7,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -3090,9 +2899,9 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -3107,8 +2916,8 @@
         "PM10",
         "NO2",
         "NH3",
-        "CO",
-        "SO2"
+        "SO2",
+        "CO"
       ],
       "notReported": [
         "OZONE",
@@ -3134,11 +2943,11 @@
           "concBasis": "implied-from-subindex"
         },
         "NO2": {
-          "sub": 77,
+          "sub": 76,
           "subMin": 43,
           "subMax": 118,
           "averaging": "24-hour",
-          "impliedConc": 61.7,
+          "impliedConc": 60.9,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -3151,15 +2960,6 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "CO": {
-          "sub": 136,
-          "subMin": 115,
-          "subMax": 154,
-          "averaging": "8-hour",
-          "impliedConc": 4.9,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "SO2": {
           "sub": 14,
           "subMin": 9,
@@ -3168,15 +2968,117 @@
           "impliedConc": 11.2,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 130,
+          "subMin": 107,
+          "subMax": 154,
+          "averaging": "8-hour",
+          "impliedConc": 4.4,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
         }
       },
       "stamp": {
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
+      }
+    },
+    {
+      "station": "Dwarka-Sector 8, Delhi - DPCC ",
+      "lat": 28.5710274,
+      "lng": 77.0719006,
+      "aqi": 309,
+      "band": "Very Poor",
+      "governing": "PM2.5",
+      "reported": [
+        "PM2.5",
+        "PM10",
+        "NO2",
+        "NH3",
+        "SO2",
+        "CO",
+        "OZONE"
+      ],
+      "notReported": [
+        "PB"
+      ],
+      "pollutants": {
+        "PM2.5": {
+          "sub": 309,
+          "subMin": 237,
+          "subMax": 345,
+          "averaging": "24-hour",
+          "impliedConc": 131.4,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 186,
+          "subMin": 129,
+          "subMax": 250,
+          "averaging": "24-hour",
+          "impliedConc": 228.9,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 81,
+          "subMin": 35,
+          "subMax": 123,
+          "averaging": "24-hour",
+          "impliedConc": 64.9,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NH3": {
+          "sub": 16,
+          "subMin": 13,
+          "subMax": 19,
+          "averaging": "24-hour",
+          "impliedConc": 64,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "SO2": {
+          "sub": 16,
+          "subMin": 12,
+          "subMax": 20,
+          "averaging": "24-hour",
+          "impliedConc": 12.8,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 113,
+          "subMin": 66,
+          "subMax": 153,
+          "averaging": "8-hour",
+          "impliedConc": 3.1,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 3,
+          "subMin": 2,
+          "subMax": 3,
+          "averaging": "8-hour",
+          "impliedConc": 3,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        }
+      },
+      "stamp": {
+        "y": 2026,
+        "m": 12,
+        "d": 4,
+        "hh": 6,
+        "mi": 0,
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -3187,18 +3089,36 @@
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
+        "PM2.5",
+        "PM10",
         "NO2",
         "NH3",
         "SO2",
-        "PM2.5",
         "CO",
-        "OZONE",
-        "PM10"
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
+        "PM2.5": {
+          "sub": 308,
+          "subMin": 222,
+          "subMax": 350,
+          "averaging": "24-hour",
+          "impliedConc": 130.1,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 192,
+          "subMin": 122,
+          "subMax": 318,
+          "averaging": "24-hour",
+          "impliedConc": 238,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "NO2": {
           "sub": 57,
           "subMin": 20,
@@ -3218,26 +3138,17 @@
           "concBasis": "implied-from-subindex"
         },
         "SO2": {
-          "sub": 6,
+          "sub": 7,
           "subMin": 4,
           "subMax": 13,
           "averaging": "24-hour",
-          "impliedConc": 4.8,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 308,
-          "subMin": 222,
-          "subMax": 350,
-          "averaging": "24-hour",
-          "impliedConc": 130.1,
+          "impliedConc": 5.6,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "CO": {
-          "sub": 90,
-          "subMin": 82,
+          "sub": 91,
+          "subMin": 87,
           "subMax": 97,
           "averaging": "8-hour",
           "impliedConc": 1.8,
@@ -3245,20 +3156,11 @@
           "concBasis": "implied-from-subindex"
         },
         "OZONE": {
-          "sub": 12,
-          "subMin": 9,
-          "subMax": 16,
+          "sub": 11,
+          "subMin": 8,
+          "subMax": 15,
           "averaging": "8-hour",
-          "impliedConc": 12,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 193,
-          "subMin": 122,
-          "subMax": 318,
-          "averaging": "24-hour",
-          "impliedConc": 239.5,
+          "impliedConc": 11,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -3267,9 +3169,102 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
+      }
+    },
+    {
+      "station": "Ghoga, Delhi-DPCC",
+      "lat": 28.818435,
+      "lng": 77.057932,
+      "aqi": 307,
+      "band": "Very Poor",
+      "governing": "PM10",
+      "reported": [
+        "PM2.5",
+        "PM10",
+        "NO2",
+        "NH3",
+        "SO2",
+        "CO",
+        "OZONE"
+      ],
+      "notReported": [
+        "PB"
+      ],
+      "pollutants": {
+        "PM2.5": {
+          "sub": 272,
+          "subMin": 221,
+          "subMax": 329,
+          "averaging": "24-hour",
+          "impliedConc": 111.8,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 307,
+          "subMin": 113,
+          "subMax": 500,
+          "averaging": "24-hour",
+          "impliedConc": 355.8,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 44,
+          "subMin": 7,
+          "subMax": 97,
+          "averaging": "24-hour",
+          "impliedConc": 35.2,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NH3": {
+          "sub": 15,
+          "subMin": 5,
+          "subMax": 23,
+          "averaging": "24-hour",
+          "impliedConc": 60,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "SO2": {
+          "sub": 12,
+          "subMin": 7,
+          "subMax": 24,
+          "averaging": "24-hour",
+          "impliedConc": 9.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 53,
+          "subMin": 48,
+          "subMax": 59,
+          "averaging": "8-hour",
+          "impliedConc": 1.1,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 2,
+          "subMin": 1,
+          "subMax": 3,
+          "averaging": "8-hour",
+          "impliedConc": 2,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        }
+      },
+      "stamp": {
+        "y": 2026,
+        "m": 12,
+        "d": 4,
+        "hh": 6,
+        "mi": 0,
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -3302,11 +3297,11 @@
           "concBasis": "implied-from-subindex"
         },
         "NO2": {
-          "sub": 192,
+          "sub": 195,
           "subMin": 120,
           "subMax": 273,
           "averaging": "24-hour",
-          "impliedConc": 172,
+          "impliedConc": 175,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -3329,11 +3324,11 @@
           "concBasis": "implied-from-subindex"
         },
         "CO": {
-          "sub": 139,
-          "subMin": 128,
+          "sub": 136,
+          "subMin": 119,
           "subMax": 150,
           "averaging": "8-hour",
-          "impliedConc": 5.1,
+          "impliedConc": 4.9,
           "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -3342,46 +3337,46 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Anand Vihar, Delhi - DPCC",
       "lat": 28.647622,
       "lng": 77.315809,
-      "aqi": 304,
+      "aqi": 303,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "CO",
+        "PM2.5",
         "PM10",
         "NO2",
         "NH3",
-        "PM2.5",
         "SO2",
+        "CO",
         "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
-        "CO": {
-          "sub": 145,
-          "subMin": 133,
-          "subMax": 160,
-          "averaging": "8-hour",
-          "impliedConc": 5.6,
-          "impliedUnit": "mg/m³",
+        "PM2.5": {
+          "sub": 303,
+          "subMin": 204,
+          "subMax": 380,
+          "averaging": "24-hour",
+          "impliedConc": 123.6,
+          "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "PM10": {
-          "sub": 243,
+          "sub": 241,
           "subMin": 149,
           "subMax": 358,
           "averaging": "24-hour",
-          "impliedConc": 293,
+          "impliedConc": 291,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -3403,22 +3398,22 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "PM2.5": {
-          "sub": 304,
-          "subMin": 204,
-          "subMax": 380,
-          "averaging": "24-hour",
-          "impliedConc": 124.9,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "SO2": {
-          "sub": 80,
+          "sub": 81,
           "subMin": 68,
           "subMax": 98,
           "averaging": "24-hour",
-          "impliedConc": 64.1,
+          "impliedConc": 64.9,
           "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 144,
+          "subMin": 131,
+          "subMax": 160,
+          "averaging": "8-hour",
+          "impliedConc": 5.5,
+          "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
         "OZONE": {
@@ -3435,9 +3430,9 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -3448,45 +3443,18 @@
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
-        "NH3",
-        "SO2",
-        "OZONE",
         "PM2.5",
         "PM10",
-        "NO2"
+        "NO2",
+        "NH3",
+        "SO2",
+        "OZONE"
       ],
       "notReported": [
         "CO",
         "PB"
       ],
       "pollutants": {
-        "NH3": {
-          "sub": 21,
-          "subMin": 10,
-          "subMax": 45,
-          "averaging": "24-hour",
-          "impliedConc": 84,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "SO2": {
-          "sub": 4,
-          "subMin": 0,
-          "subMax": 10,
-          "averaging": "24-hour",
-          "impliedConc": 3.2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 4,
-          "subMin": 2,
-          "subMax": 6,
-          "averaging": "8-hour",
-          "impliedConc": 4,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM2.5": {
           "sub": 303,
           "subMin": 238,
@@ -3513,88 +3481,31 @@
           "impliedConc": 50.6,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
-        }
-      },
-      "stamp": {
-        "y": 2026,
-        "m": 12,
-        "d": 4,
-        "hh": 5,
-        "mi": 0,
-        "raw": "04-12-2026 05:00:00"
-      }
-    },
-    {
-      "station": "IHBAS, Dilshad Garden, Delhi - CPCB",
-      "lat": 28.6811736,
-      "lng": 77.3025234,
-      "aqi": 302,
-      "band": "Very Poor",
-      "governing": "PM2.5",
-      "reported": [
-        "CO",
-        "PM2.5",
-        "NO2",
-        "PM10",
-        "OZONE",
-        "SO2"
-      ],
-      "notReported": [
-        "NH3",
-        "PB"
-      ],
-      "pollutants": {
-        "CO": {
-          "sub": 36,
-          "subMin": 30,
-          "subMax": 55,
-          "averaging": "8-hour",
-          "impliedConc": 0.7,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
         },
-        "PM2.5": {
-          "sub": 302,
-          "subMin": 220,
-          "subMax": 371,
+        "NH3": {
+          "sub": 21,
+          "subMin": 10,
+          "subMax": 45,
           "averaging": "24-hour",
-          "impliedConc": 122.3,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 27,
-          "subMin": 21,
-          "subMax": 30,
-          "averaging": "24-hour",
-          "impliedConc": 21.6,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 200,
-          "subMin": 137,
-          "subMax": 337,
-          "averaging": "24-hour",
-          "impliedConc": 250,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 6,
-          "subMin": 4,
-          "subMax": 9,
-          "averaging": "8-hour",
-          "impliedConc": 6,
+          "impliedConc": 84,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "SO2": {
-          "sub": 7,
-          "subMin": 5,
-          "subMax": 9,
+          "sub": 4,
+          "subMin": 0,
+          "subMax": 10,
           "averaging": "24-hour",
-          "impliedConc": 5.6,
+          "impliedConc": 3.2,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 4,
+          "subMin": 2,
+          "subMax": 5,
+          "averaging": "8-hour",
+          "impliedConc": 4,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -3603,31 +3514,58 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Maidan Garhi, Delhi-DPCC",
       "lat": 28.475672,
       "lng": 77.213538,
-      "aqi": 301,
+      "aqi": 302,
       "band": "Very Poor",
       "governing": "PM2.5",
       "reported": [
+        "PM2.5",
+        "PM10",
+        "NO2",
         "NH3",
         "SO2",
-        "PM2.5",
-        "NO2",
-        "OZONE",
-        "PM10",
-        "CO"
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
+        "PM2.5": {
+          "sub": 302,
+          "subMin": 241,
+          "subMax": 348,
+          "averaging": "24-hour",
+          "impliedConc": 122.3,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 168,
+          "subMin": 137,
+          "subMax": 203,
+          "averaging": "24-hour",
+          "impliedConc": 201.8,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 37,
+          "subMin": 11,
+          "subMax": 61,
+          "averaging": "24-hour",
+          "impliedConc": 29.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "NH3": {
           "sub": 2,
           "subMin": 1,
@@ -3646,49 +3584,22 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "PM2.5": {
-          "sub": 301,
-          "subMin": 241,
-          "subMax": 348,
-          "averaging": "24-hour",
-          "impliedConc": 121,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 36,
-          "subMin": 11,
-          "subMax": 61,
-          "averaging": "24-hour",
-          "impliedConc": 28.8,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 2,
-          "subMin": 0,
-          "subMax": 7,
-          "averaging": "8-hour",
-          "impliedConc": 2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 166,
-          "subMin": 137,
-          "subMax": 203,
-          "averaging": "24-hour",
-          "impliedConc": 198.8,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "CO": {
           "sub": 45,
-          "subMin": 42,
+          "subMin": 44,
           "subMax": 47,
           "averaging": "8-hour",
           "impliedConc": 0.9,
           "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 1,
+          "subMin": 0,
+          "subMax": 3,
+          "averaging": "8-hour",
+          "impliedConc": 1,
+          "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
       },
@@ -3696,82 +3607,175 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
-      "station": "Tikri Kalan, Delhi-DPCC",
-      "lat": 28.67518,
-      "lng": 76.980506,
-      "aqi": 300,
+      "station": "Sonia Vihar, Delhi - DPCC",
+      "lat": 28.710508,
+      "lng": 77.249485,
+      "aqi": 299,
       "band": "Poor",
       "governing": "PM2.5",
       "reported": [
-        "OZONE",
+        "PM2.5",
+        "PM10",
+        "NO2",
+        "NH3",
+        "SO2",
         "CO",
+        "OZONE"
+      ],
+      "notReported": [
+        "PB"
+      ],
+      "pollutants": {
+        "PM2.5": {
+          "sub": 299,
+          "subMin": 157,
+          "subMax": 365,
+          "averaging": "24-hour",
+          "impliedConc": 119.7,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 161,
+          "subMin": 108,
+          "subMax": 234,
+          "averaging": "24-hour",
+          "impliedConc": 191.3,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 61,
+          "subMin": 34,
+          "subMax": 102,
+          "averaging": "24-hour",
+          "impliedConc": 49,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NH3": {
+          "sub": 14,
+          "subMin": 11,
+          "subMax": 19,
+          "averaging": "24-hour",
+          "impliedConc": 56,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "SO2": {
+          "sub": 17,
+          "subMin": 7,
+          "subMax": 28,
+          "averaging": "24-hour",
+          "impliedConc": 13.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 106,
+          "subMin": 101,
+          "subMax": 112,
+          "averaging": "8-hour",
+          "impliedConc": 2.5,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 6,
+          "subMin": 2,
+          "subMax": 13,
+          "averaging": "8-hour",
+          "impliedConc": 6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        }
+      },
+      "stamp": {
+        "y": 2026,
+        "m": 12,
+        "d": 4,
+        "hh": 6,
+        "mi": 0,
+        "raw": "04-12-2026 06:00:00"
+      }
+    },
+    {
+      "station": "IHBAS, Dilshad Garden, Delhi - CPCB",
+      "lat": 28.6811736,
+      "lng": 77.3025234,
+      "aqi": 299,
+      "band": "Poor",
+      "governing": "PM2.5",
+      "reported": [
+        "PM2.5",
         "PM10",
         "NO2",
         "SO2",
-        "PM2.5"
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "NH3",
         "PB"
       ],
       "pollutants": {
-        "OZONE": {
-          "sub": 9,
-          "subMin": 8,
-          "subMax": 11,
-          "averaging": "8-hour",
-          "impliedConc": 9,
+        "PM2.5": {
+          "sub": 299,
+          "subMin": 220,
+          "subMax": 371,
+          "averaging": "24-hour",
+          "impliedConc": 119.7,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "CO": {
-          "sub": 103,
-          "subMin": 95,
-          "subMax": 106,
-          "averaging": "8-hour",
-          "impliedConc": 2.3,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM10": {
-          "sub": 237,
-          "subMin": 142,
-          "subMax": 404,
+          "sub": 196,
+          "subMin": 137,
+          "subMax": 337,
           "averaging": "24-hour",
-          "impliedConc": 287,
+          "impliedConc": 244,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "NO2": {
-          "sub": 91,
-          "subMin": 47,
-          "subMax": 131,
+          "sub": 27,
+          "subMin": 21,
+          "subMax": 30,
           "averaging": "24-hour",
-          "impliedConc": 72.8,
+          "impliedConc": 21.6,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "SO2": {
           "sub": 7,
           "subMin": 5,
-          "subMax": 15,
+          "subMax": 9,
           "averaging": "24-hour",
           "impliedConc": 5.6,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "PM2.5": {
-          "sub": 300,
-          "subMin": 122,
-          "subMax": 419,
-          "averaging": "24-hour",
-          "impliedConc": 120,
+        "CO": {
+          "sub": 33,
+          "subMin": 30,
+          "subMax": 37,
+          "averaging": "8-hour",
+          "impliedConc": 0.7,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 6,
+          "subMin": 4,
+          "subMax": 9,
+          "averaging": "8-hour",
+          "impliedConc": 6,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -3780,31 +3784,58 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Ashok Vihar, Delhi - DPCC",
       "lat": 28.695381,
       "lng": 77.181665,
-      "aqi": 300,
+      "aqi": 299,
       "band": "Poor",
       "governing": "PM2.5",
       "reported": [
-        "NH3",
-        "SO2",
-        "CO",
         "PM2.5",
         "PM10",
-        "NO2"
+        "NO2",
+        "NH3",
+        "SO2",
+        "CO"
       ],
       "notReported": [
         "OZONE",
         "PB"
       ],
       "pollutants": {
+        "PM2.5": {
+          "sub": 299,
+          "subMin": 180,
+          "subMax": 349,
+          "averaging": "24-hour",
+          "impliedConc": 119.7,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 199,
+          "subMin": 148,
+          "subMax": 257,
+          "averaging": "24-hour",
+          "impliedConc": 248.5,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 62,
+          "subMin": 31,
+          "subMax": 108,
+          "averaging": "24-hour",
+          "impliedConc": 49.8,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "NH3": {
           "sub": 16,
           "subMin": 14,
@@ -3824,39 +3855,12 @@
           "concBasis": "implied-from-subindex"
         },
         "CO": {
-          "sub": 128,
-          "subMin": 112,
+          "sub": 127,
+          "subMin": 111,
           "subMax": 138,
           "averaging": "8-hour",
-          "impliedConc": 4.3,
+          "impliedConc": 4.2,
           "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 300,
-          "subMin": 180,
-          "subMax": 349,
-          "averaging": "24-hour",
-          "impliedConc": 120,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 200,
-          "subMin": 148,
-          "subMax": 257,
-          "averaging": "24-hour",
-          "impliedConc": 250,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 62,
-          "subMin": 31,
-          "subMax": 108,
-          "averaging": "24-hour",
-          "impliedConc": 49.8,
-          "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
       },
@@ -3864,92 +3868,83 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
-      "station": "Sonia Vihar, Delhi - DPCC",
-      "lat": 28.710508,
-      "lng": 77.249485,
-      "aqi": 299,
+      "station": "Tikri Kalan, Delhi-DPCC",
+      "lat": 28.67518,
+      "lng": 76.980506,
+      "aqi": 297,
       "band": "Poor",
       "governing": "PM2.5",
       "reported": [
         "PM2.5",
-        "NH3",
-        "SO2",
-        "OZONE",
         "PM10",
         "NO2",
-        "CO"
+        "SO2",
+        "CO",
+        "OZONE"
       ],
       "notReported": [
+        "NH3",
         "PB"
       ],
       "pollutants": {
         "PM2.5": {
-          "sub": 299,
-          "subMin": 157,
-          "subMax": 365,
+          "sub": 297,
+          "subMin": 122,
+          "subMax": 419,
           "averaging": "24-hour",
-          "impliedConc": 119.7,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NH3": {
-          "sub": 14,
-          "subMin": 11,
-          "subMax": 19,
-          "averaging": "24-hour",
-          "impliedConc": 56,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "SO2": {
-          "sub": 17,
-          "subMin": 7,
-          "subMax": 27,
-          "averaging": "24-hour",
-          "impliedConc": 13.6,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 6,
-          "subMin": 2,
-          "subMax": 13,
-          "averaging": "8-hour",
-          "impliedConc": 6,
+          "impliedConc": 119.1,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "PM10": {
-          "sub": 159,
-          "subMin": 108,
-          "subMax": 234,
+          "sub": 235,
+          "subMin": 142,
+          "subMax": 404,
           "averaging": "24-hour",
-          "impliedConc": 188.3,
+          "impliedConc": 285,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "NO2": {
-          "sub": 61,
-          "subMin": 34,
-          "subMax": 102,
+          "sub": 90,
+          "subMin": 47,
+          "subMax": 131,
           "averaging": "24-hour",
-          "impliedConc": 49,
+          "impliedConc": 72,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "SO2": {
+          "sub": 7,
+          "subMin": 4,
+          "subMax": 15,
+          "averaging": "24-hour",
+          "impliedConc": 5.6,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "CO": {
-          "sub": 105,
-          "subMin": 90,
-          "subMax": 112,
+          "sub": 101,
+          "subMin": 88,
+          "subMax": 106,
           "averaging": "8-hour",
-          "impliedConc": 2.4,
+          "impliedConc": 2.1,
           "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 9,
+          "subMin": 7,
+          "subMax": 11,
+          "averaging": "8-hour",
+          "impliedConc": 9,
+          "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
       },
@@ -3957,9 +3952,9 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -3970,11 +3965,11 @@
       "band": "Poor",
       "governing": "PM2.5",
       "reported": [
-        "NH3",
-        "PM10",
-        "SO2",
-        "NO2",
         "PM2.5",
+        "PM10",
+        "NO2",
+        "NH3",
+        "SO2",
         "CO",
         "OZONE"
       ],
@@ -3982,42 +3977,6 @@
         "PB"
       ],
       "pollutants": {
-        "NH3": {
-          "sub": 7,
-          "subMin": 6,
-          "subMax": 7,
-          "averaging": "24-hour",
-          "impliedConc": 28,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 169,
-          "subMin": 140,
-          "subMax": 235,
-          "averaging": "24-hour",
-          "impliedConc": 203.3,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "SO2": {
-          "sub": 34,
-          "subMin": 6,
-          "subMax": 60,
-          "averaging": "24-hour",
-          "impliedConc": 27.2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 56,
-          "subMin": 40,
-          "subMax": 65,
-          "averaging": "24-hour",
-          "impliedConc": 45,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM2.5": {
           "sub": 295,
           "subMin": 242,
@@ -4027,18 +3986,54 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
+        "PM10": {
+          "sub": 168,
+          "subMin": 140,
+          "subMax": 235,
+          "averaging": "24-hour",
+          "impliedConc": 201.8,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 55,
+          "subMin": 40,
+          "subMax": 65,
+          "averaging": "24-hour",
+          "impliedConc": 44.2,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NH3": {
+          "sub": 7,
+          "subMin": 6,
+          "subMax": 7,
+          "averaging": "24-hour",
+          "impliedConc": 28,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "SO2": {
+          "sub": 32,
+          "subMin": 6,
+          "subMax": 47,
+          "averaging": "24-hour",
+          "impliedConc": 25.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "CO": {
-          "sub": 105,
-          "subMin": 78,
+          "sub": 99,
+          "subMin": 66,
           "subMax": 114,
           "averaging": "8-hour",
-          "impliedConc": 2.4,
+          "impliedConc": 2,
           "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
         "OZONE": {
           "sub": 6,
-          "subMin": 6,
+          "subMin": 5,
           "subMax": 7,
           "averaging": "8-hour",
           "impliedConc": 6,
@@ -4050,84 +4045,9 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
-      }
-    },
-    {
-      "station": "IGI Airport (T3), Delhi - IITM",
-      "lat": 28.5627763,
-      "lng": 77.1180053,
-      "aqi": 292,
-      "band": "Poor",
-      "governing": "PM10",
-      "reported": [
-        "PM2.5",
-        "PM10",
-        "OZONE",
-        "NO2",
-        "CO"
-      ],
-      "notReported": [
-        "SO2",
-        "NH3",
-        "PB"
-      ],
-      "pollutants": {
-        "PM2.5": {
-          "sub": 253,
-          "subMin": 136,
-          "subMax": 330,
-          "averaging": "24-hour",
-          "impliedConc": 106.2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 292,
-          "subMin": 158,
-          "subMax": 422,
-          "averaging": "24-hour",
-          "impliedConc": 342,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 9,
-          "subMin": 8,
-          "subMax": 10,
-          "averaging": "8-hour",
-          "impliedConc": 9,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 95,
-          "subMin": 48,
-          "subMax": 139,
-          "averaging": "24-hour",
-          "impliedConc": 76,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 123,
-          "subMin": 80,
-          "subMax": 139,
-          "averaging": "8-hour",
-          "impliedConc": 3.9,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        }
-      },
-      "stamp": {
-        "y": 2026,
-        "m": 12,
-        "d": 4,
-        "hh": 5,
-        "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -4138,10 +4058,10 @@
       "band": "Poor",
       "governing": "PM2.5",
       "reported": [
+        "PM2.5",
+        "PM10",
         "NO2",
         "NH3",
-        "PM10",
-        "PM2.5",
         "SO2",
         "CO",
         "OZONE"
@@ -4150,6 +4070,24 @@
         "PB"
       ],
       "pollutants": {
+        "PM2.5": {
+          "sub": 290,
+          "subMin": 151,
+          "subMax": 364,
+          "averaging": "24-hour",
+          "impliedConc": 117.1,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 255,
+          "subMin": 154,
+          "subMax": 400,
+          "averaging": "24-hour",
+          "impliedConc": 305,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "NO2": {
           "sub": 108,
           "subMin": 56,
@@ -4168,24 +4106,6 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "PM10": {
-          "sub": 257,
-          "subMin": 154,
-          "subMax": 400,
-          "averaging": "24-hour",
-          "impliedConc": 307,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 290,
-          "subMin": 151,
-          "subMax": 364,
-          "averaging": "24-hour",
-          "impliedConc": 117.1,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "SO2": {
           "sub": 6,
           "subMin": 4,
@@ -4196,18 +4116,18 @@
           "concBasis": "implied-from-subindex"
         },
         "CO": {
-          "sub": 122,
+          "sub": 114,
           "subMin": 72,
           "subMax": 155,
           "averaging": "8-hour",
-          "impliedConc": 3.8,
+          "impliedConc": 3.1,
           "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
         "OZONE": {
           "sub": 6,
           "subMin": 4,
-          "subMax": 9,
+          "subMax": 8,
           "averaging": "8-hour",
           "impliedConc": 6,
           "impliedUnit": "µg/m³",
@@ -4218,9 +4138,9 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -4231,11 +4151,11 @@
       "band": "Poor",
       "governing": "PM2.5",
       "reported": [
+        "PM2.5",
         "PM10",
-        "SO2",
         "NO2",
         "NH3",
-        "PM2.5",
+        "SO2",
         "CO"
       ],
       "notReported": [
@@ -4243,6 +4163,15 @@
         "PB"
       ],
       "pollutants": {
+        "PM2.5": {
+          "sub": 288,
+          "subMin": 197,
+          "subMax": 342,
+          "averaging": "24-hour",
+          "impliedConc": 116.5,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "PM10": {
           "sub": 179,
           "subMin": 127,
@@ -4252,21 +4181,12 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "SO2": {
-          "sub": 11,
-          "subMin": 3,
-          "subMax": 24,
-          "averaging": "24-hour",
-          "impliedConc": 8.8,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "NO2": {
-          "sub": 85,
+          "sub": 84,
           "subMin": 31,
           "subMax": 136,
           "averaging": "24-hour",
-          "impliedConc": 68.1,
+          "impliedConc": 67.3,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -4279,12 +4199,12 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "PM2.5": {
-          "sub": 288,
-          "subMin": 197,
-          "subMax": 342,
+        "SO2": {
+          "sub": 12,
+          "subMin": 3,
+          "subMax": 24,
           "averaging": "24-hour",
-          "impliedConc": 116.5,
+          "impliedConc": 9.6,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -4302,73 +4222,55 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Mandir Marg, Delhi - DPCC",
       "lat": 28.636429,
       "lng": 77.201067,
-      "aqi": 287,
+      "aqi": 288,
       "band": "Poor",
       "governing": "PM2.5",
       "reported": [
-        "CO",
-        "OZONE",
         "PM2.5",
-        "SO2",
         "PM10",
+        "NO2",
         "NH3",
-        "NO2"
+        "SO2",
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
-        "CO": {
-          "sub": 112,
-          "subMin": 100,
-          "subMax": 124,
-          "averaging": "8-hour",
-          "impliedConc": 3,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 2,
-          "subMin": 2,
-          "subMax": 4,
-          "averaging": "8-hour",
-          "impliedConc": 2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM2.5": {
-          "sub": 287,
+          "sub": 288,
           "subMin": 193,
           "subMax": 335,
           "averaging": "24-hour",
-          "impliedConc": 116.2,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "SO2": {
-          "sub": 34,
-          "subMin": 31,
-          "subMax": 37,
-          "averaging": "24-hour",
-          "impliedConc": 27.2,
+          "impliedConc": 116.5,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "PM10": {
-          "sub": 150,
+          "sub": 151,
           "subMin": 119,
           "subMax": 177,
           "averaging": "24-hour",
-          "impliedConc": 174.7,
+          "impliedConc": 176.3,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 89,
+          "subMin": 49,
+          "subMax": 154,
+          "averaging": "24-hour",
+          "impliedConc": 71.2,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -4381,12 +4283,30 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "NO2": {
-          "sub": 89,
-          "subMin": 49,
-          "subMax": 154,
+        "SO2": {
+          "sub": 34,
+          "subMin": 31,
+          "subMax": 37,
           "averaging": "24-hour",
-          "impliedConc": 71.2,
+          "impliedConc": 27.2,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 113,
+          "subMin": 100,
+          "subMax": 124,
+          "averaging": "8-hour",
+          "impliedConc": 3.1,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 2,
+          "subMin": 2,
+          "subMax": 4,
+          "averaging": "8-hour",
+          "impliedConc": 2,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -4395,9 +4315,84 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
+      }
+    },
+    {
+      "station": "IGI Airport (T3), Delhi - IITM",
+      "lat": 28.5627763,
+      "lng": 77.1180053,
+      "aqi": 287,
+      "band": "Poor",
+      "governing": "PM10",
+      "reported": [
+        "PM2.5",
+        "PM10",
+        "NO2",
+        "CO",
+        "OZONE"
+      ],
+      "notReported": [
+        "SO2",
+        "NH3",
+        "PB"
+      ],
+      "pollutants": {
+        "PM2.5": {
+          "sub": 251,
+          "subMin": 136,
+          "subMax": 330,
+          "averaging": "24-hour",
+          "impliedConc": 105.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 287,
+          "subMin": 158,
+          "subMax": 422,
+          "averaging": "24-hour",
+          "impliedConc": 337,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 95,
+          "subMin": 48,
+          "subMax": 139,
+          "averaging": "24-hour",
+          "impliedConc": 76,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 119,
+          "subMin": 80,
+          "subMax": 139,
+          "averaging": "8-hour",
+          "impliedConc": 3.5,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 9,
+          "subMin": 8,
+          "subMax": 10,
+          "averaging": "8-hour",
+          "impliedConc": 9,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        }
+      },
+      "stamp": {
+        "y": 2026,
+        "m": 12,
+        "d": 4,
+        "hh": 6,
+        "mi": 0,
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -4408,27 +4403,18 @@
       "band": "Poor",
       "governing": "PM2.5",
       "reported": [
-        "SO2",
         "PM2.5",
-        "CO",
-        "OZONE",
         "NO2",
-        "NH3"
+        "NH3",
+        "SO2",
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PM10",
         "PB"
       ],
       "pollutants": {
-        "SO2": {
-          "sub": 6,
-          "subMin": 3,
-          "subMax": 12,
-          "averaging": "24-hour",
-          "impliedConc": 4.8,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM2.5": {
           "sub": 285,
           "subMin": 208,
@@ -4438,8 +4424,35 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
+        "NO2": {
+          "sub": 118,
+          "subMin": 37,
+          "subMax": 291,
+          "averaging": "24-hour",
+          "impliedConc": 98,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NH3": {
+          "sub": 23,
+          "subMin": 12,
+          "subMax": 44,
+          "averaging": "24-hour",
+          "impliedConc": 92,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "SO2": {
+          "sub": 6,
+          "subMin": 3,
+          "subMax": 12,
+          "averaging": "24-hour",
+          "impliedConc": 4.8,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "CO": {
-          "sub": 26,
+          "sub": 25,
           "subMin": 12,
           "subMax": 77,
           "averaging": "8-hour",
@@ -4455,49 +4468,31 @@
           "impliedConc": 3,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 119,
-          "subMin": 37,
-          "subMax": 291,
-          "averaging": "24-hour",
-          "impliedConc": 99,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NH3": {
-          "sub": 23,
-          "subMin": 12,
-          "subMax": 44,
-          "averaging": "24-hour",
-          "impliedConc": 92,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
         }
       },
       "stamp": {
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Sri Aurobindo Marg, Delhi - DPCC",
       "lat": 28.531346,
       "lng": 77.190156,
-      "aqi": 284,
+      "aqi": 285,
       "band": "Poor",
       "governing": "PM2.5",
       "reported": [
         "PM2.5",
         "PM10",
-        "CO",
-        "SO2",
-        "NH3",
         "NO2",
+        "NH3",
+        "SO2",
+        "CO",
         "OZONE"
       ],
       "notReported": [
@@ -4505,36 +4500,27 @@
       ],
       "pollutants": {
         "PM2.5": {
-          "sub": 284,
+          "sub": 285,
           "subMin": 247,
           "subMax": 334,
           "averaging": "24-hour",
-          "impliedConc": 115.3,
+          "impliedConc": 115.6,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "PM10": {
-          "sub": 150,
+          "sub": 151,
           "subMin": 125,
           "subMax": 221,
           "averaging": "24-hour",
-          "impliedConc": 174.7,
+          "impliedConc": 176.3,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "CO": {
-          "sub": 104,
-          "subMin": 98,
-          "subMax": 108,
-          "averaging": "8-hour",
-          "impliedConc": 2.3,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "SO2": {
+        "NO2": {
           "sub": 39,
-          "subMin": 29,
-          "subMax": 48,
+          "subMin": 16,
+          "subMax": 104,
           "averaging": "24-hour",
           "impliedConc": 31.2,
           "impliedUnit": "µg/m³",
@@ -4549,13 +4535,22 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "NO2": {
-          "sub": 38,
-          "subMin": 16,
-          "subMax": 104,
+        "SO2": {
+          "sub": 39,
+          "subMin": 29,
+          "subMax": 48,
           "averaging": "24-hour",
-          "impliedConc": 30.4,
+          "impliedConc": 31.2,
           "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 105,
+          "subMin": 101,
+          "subMax": 108,
+          "averaging": "8-hour",
+          "impliedConc": 2.4,
+          "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
         "OZONE": {
@@ -4572,37 +4567,46 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Major Dhyan Chand National Stadium, Delhi - DPCC",
       "lat": 28.611281,
       "lng": 77.237738,
-      "aqi": 283,
+      "aqi": 284,
       "band": "Poor",
       "governing": "PM2.5",
       "reported": [
         "PM2.5",
+        "PM10",
         "NO2",
+        "NH3",
         "SO2",
         "CO",
-        "OZONE",
-        "NH3",
-        "PM10"
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
         "PM2.5": {
-          "sub": 283,
+          "sub": 284,
           "subMin": 193,
           "subMax": 323,
           "averaging": "24-hour",
-          "impliedConc": 115,
+          "impliedConc": 115.3,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 165,
+          "subMin": 122,
+          "subMax": 207,
+          "averaging": "24-hour",
+          "impliedConc": 197.3,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -4615,21 +4619,30 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
+        "NH3": {
+          "sub": 10,
+          "subMin": 8,
+          "subMax": 12,
+          "averaging": "24-hour",
+          "impliedConc": 40,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "SO2": {
-          "sub": 22,
+          "sub": 23,
           "subMin": 2,
           "subMax": 40,
           "averaging": "24-hour",
-          "impliedConc": 17.6,
+          "impliedConc": 18.4,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "CO": {
-          "sub": 121,
+          "sub": 118,
           "subMin": 112,
           "subMax": 131,
           "averaging": "8-hour",
-          "impliedConc": 3.7,
+          "impliedConc": 3.5,
           "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -4641,97 +4654,43 @@
           "impliedConc": 8,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
-        },
-        "NH3": {
-          "sub": 10,
-          "subMin": 8,
-          "subMax": 12,
-          "averaging": "24-hour",
-          "impliedConc": 40,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 164,
-          "subMin": 122,
-          "subMax": 207,
-          "averaging": "24-hour",
-          "impliedConc": 195.8,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
         }
       },
       "stamp": {
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Najafgarh, Delhi - DPCC",
       "lat": 28.570173,
       "lng": 76.933762,
-      "aqi": 264,
+      "aqi": 263,
       "band": "Poor",
       "governing": "PM2.5",
       "reported": [
+        "PM2.5",
+        "PM10",
+        "NO2",
         "NH3",
         "SO2",
-        "PM2.5",
         "CO",
-        "OZONE",
-        "PM10",
-        "NO2"
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
-        "NH3": {
-          "sub": 12,
-          "subMin": 11,
-          "subMax": 15,
-          "averaging": "24-hour",
-          "impliedConc": 48,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "SO2": {
-          "sub": 8,
-          "subMin": 1,
-          "subMax": 26,
-          "averaging": "24-hour",
-          "impliedConc": 6.4,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM2.5": {
-          "sub": 264,
+          "sub": 263,
           "subMin": 197,
           "subMax": 318,
           "averaging": "24-hour",
-          "impliedConc": 109.5,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 28,
-          "subMin": 28,
-          "subMax": 29,
-          "averaging": "8-hour",
-          "impliedConc": 0.6,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 6,
-          "subMin": 4,
-          "subMax": 10,
-          "averaging": "8-hour",
-          "impliedConc": 6,
+          "impliedConc": 109.2,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -4752,15 +4711,51 @@
           "impliedConc": 59.3,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
+        },
+        "NH3": {
+          "sub": 12,
+          "subMin": 11,
+          "subMax": 15,
+          "averaging": "24-hour",
+          "impliedConc": 48,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "SO2": {
+          "sub": 8,
+          "subMin": 1,
+          "subMax": 26,
+          "averaging": "24-hour",
+          "impliedConc": 6.4,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 29,
+          "subMin": 28,
+          "subMax": 31,
+          "averaging": "8-hour",
+          "impliedConc": 0.6,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 5,
+          "subMin": 4,
+          "subMax": 7,
+          "averaging": "8-hour",
+          "impliedConc": 5,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
         }
       },
       "stamp": {
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -4772,10 +4767,10 @@
       "governing": "PM2.5",
       "reported": [
         "PM2.5",
-        "NO2",
-        "SO2",
         "PM10",
+        "NO2",
         "NH3",
+        "SO2",
         "CO",
         "OZONE"
       ],
@@ -4792,30 +4787,21 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "NO2": {
-          "sub": 52,
-          "subMin": 20,
-          "subMax": 112,
-          "averaging": "24-hour",
-          "impliedConc": 41.8,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "SO2": {
-          "sub": 7,
-          "subMin": 4,
-          "subMax": 11,
-          "averaging": "24-hour",
-          "impliedConc": 5.6,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM10": {
           "sub": 169,
           "subMin": 138,
           "subMax": 261,
           "averaging": "24-hour",
           "impliedConc": 203.3,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 52,
+          "subMin": 20,
+          "subMax": 112,
+          "averaging": "24-hour",
+          "impliedConc": 41.8,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -4828,12 +4814,21 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
+        "SO2": {
+          "sub": 7,
+          "subMin": 4,
+          "subMax": 11,
+          "averaging": "24-hour",
+          "impliedConc": 5.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "CO": {
-          "sub": 111,
+          "sub": 112,
           "subMin": 109,
           "subMax": 115,
           "averaging": "8-hour",
-          "impliedConc": 2.9,
+          "impliedConc": 3,
           "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -4851,9 +4846,9 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
@@ -4864,24 +4859,33 @@
       "band": "Poor",
       "governing": "PM2.5",
       "reported": [
-        "SO2",
-        "NH3",
-        "CO",
+        "PM2.5",
         "NO2",
-        "OZONE",
-        "PM2.5"
+        "NH3",
+        "SO2",
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PM10",
         "PB"
       ],
       "pollutants": {
-        "SO2": {
-          "sub": 11,
-          "subMin": 8,
-          "subMax": 12,
+        "PM2.5": {
+          "sub": 251,
+          "subMin": 240,
+          "subMax": 281,
           "averaging": "24-hour",
-          "impliedConc": 8.8,
+          "impliedConc": 105.6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 61,
+          "subMin": 41,
+          "subMax": 80,
+          "averaging": "24-hour",
+          "impliedConc": 49,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -4894,22 +4898,22 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "CO": {
-          "sub": 144,
-          "subMin": 131,
-          "subMax": 159,
-          "averaging": "8-hour",
-          "impliedConc": 5.5,
-          "impliedUnit": "mg/m³",
+        "SO2": {
+          "sub": 10,
+          "subMin": 8,
+          "subMax": 12,
+          "averaging": "24-hour",
+          "impliedConc": 8,
+          "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "NO2": {
-          "sub": 61,
-          "subMin": 41,
-          "subMax": 80,
-          "averaging": "24-hour",
-          "impliedConc": 49,
-          "impliedUnit": "µg/m³",
+        "CO": {
+          "sub": 141,
+          "subMin": 126,
+          "subMax": 159,
+          "averaging": "8-hour",
+          "impliedConc": 5.3,
+          "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
         "OZONE": {
@@ -4920,79 +4924,52 @@
           "impliedConc": 1,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 251,
-          "subMin": 240,
-          "subMax": 281,
-          "averaging": "24-hour",
-          "impliedConc": 105.6,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
         }
       },
       "stamp": {
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "NSIT Dwarka, Delhi - CPCB",
       "lat": 28.60909,
       "lng": 77.0325413,
-      "aqi": 239,
+      "aqi": 237,
       "band": "Poor",
       "governing": "PM10",
       "reported": [
-        "PM10",
-        "CO",
-        "OZONE",
         "PM2.5",
+        "PM10",
         "NO2",
         "NH3",
-        "SO2"
+        "SO2",
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
-        "PM10": {
-          "sub": 239,
-          "subMin": 85,
-          "subMax": 387,
-          "averaging": "24-hour",
-          "impliedConc": 289,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 47,
-          "subMin": 28,
-          "subMax": 97,
-          "averaging": "8-hour",
-          "impliedConc": 0.9,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "OZONE": {
-          "sub": 6,
-          "subMin": 5,
-          "subMax": 8,
-          "averaging": "8-hour",
-          "impliedConc": 6,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "PM2.5": {
           "sub": 163,
           "subMin": 132,
           "subMax": 213,
           "averaging": "24-hour",
           "impliedConc": 79.2,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 237,
+          "subMin": 85,
+          "subMax": 387,
+          "averaging": "24-hour",
+          "impliedConc": 287,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -5022,31 +4999,49 @@
           "impliedConc": 10.4,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 40,
+          "subMin": 28,
+          "subMax": 62,
+          "averaging": "8-hour",
+          "impliedConc": 0.8,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 6,
+          "subMin": 5,
+          "subMax": 8,
+          "averaging": "8-hour",
+          "impliedConc": 6,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
         }
       },
       "stamp": {
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Burari, Delhi-DPCC",
       "lat": 28.769667,
       "lng": 77.206805,
-      "aqi": 222,
+      "aqi": 226,
       "band": "Poor",
       "governing": "PM10",
       "reported": [
         "PM10",
         "NO2",
         "NH3",
-        "OZONE",
+        "SO2",
         "CO",
-        "SO2"
+        "OZONE"
       ],
       "notReported": [
         "PM2.5",
@@ -5054,20 +5049,20 @@
       ],
       "pollutants": {
         "PM10": {
-          "sub": 222,
+          "sub": 226,
           "subMin": 170,
           "subMax": 295,
           "averaging": "24-hour",
-          "impliedConc": 272,
+          "impliedConc": 276,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
         "NO2": {
-          "sub": 68,
+          "sub": 67,
           "subMin": 46,
           "subMax": 96,
           "averaging": "24-hour",
-          "impliedConc": 54.5,
+          "impliedConc": 53.7,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -5080,24 +5075,6 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "OZONE": {
-          "sub": 18,
-          "subMin": 14,
-          "subMax": 20,
-          "averaging": "8-hour",
-          "impliedConc": 18,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 66,
-          "subMin": 47,
-          "subMax": 92,
-          "averaging": "8-hour",
-          "impliedConc": 1.4,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
         "SO2": {
           "sub": 18,
           "subMin": 15,
@@ -5106,70 +5083,154 @@
           "impliedConc": 14.4,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
+        },
+        "CO": {
+          "sub": 64,
+          "subMin": 40,
+          "subMax": 92,
+          "averaging": "8-hour",
+          "impliedConc": 1.3,
+          "impliedUnit": "mg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "OZONE": {
+          "sub": 18,
+          "subMin": 14,
+          "subMax": 19,
+          "averaging": "8-hour",
+          "impliedConc": 18,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
         }
       },
       "stamp": {
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
+      }
+    },
+    {
+      "station": "Lodhi Road, Delhi - IITM",
+      "lat": 28.588333,
+      "lng": 77.221667,
+      "aqi": 188,
+      "band": "Moderately Polluted",
+      "governing": "PM2.5",
+      "reported": [
+        "PM2.5",
+        "PM10",
+        "NO2",
+        "SO2"
+      ],
+      "notReported": [
+        "OZONE",
+        "CO",
+        "NH3",
+        "PB"
+      ],
+      "pollutants": {
+        "PM2.5": {
+          "sub": 188,
+          "subMin": 73,
+          "subMax": 254,
+          "averaging": "24-hour",
+          "impliedConc": 86.5,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 177,
+          "subMin": 165,
+          "subMax": 206,
+          "averaging": "24-hour",
+          "impliedConc": 215.4,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 60,
+          "subMin": 23,
+          "subMax": 152,
+          "averaging": "24-hour",
+          "impliedConc": 48.2,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "SO2": {
+          "sub": 15,
+          "subMin": 4,
+          "subMax": 40,
+          "averaging": "24-hour",
+          "impliedConc": 12,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        }
+      },
+      "stamp": {
+        "y": 2026,
+        "m": 12,
+        "d": 4,
+        "hh": 6,
+        "mi": 0,
+        "raw": "04-12-2026 06:00:00"
       }
     },
     {
       "station": "Uttam Nagar, Delhi-DPCC",
       "lat": 28.6375265,
       "lng": 77.0571176,
-      "aqi": 185,
+      "aqi": 184,
       "band": "Moderately Polluted",
       "governing": "PM10",
       "reported": [
-        "NH3",
-        "CO",
         "PM2.5",
+        "PM10",
         "NO2",
+        "NH3",
         "SO2",
-        "OZONE",
-        "PM10"
+        "CO",
+        "OZONE"
       ],
       "notReported": [
         "PB"
       ],
       "pollutants": {
+        "PM2.5": {
+          "sub": 177,
+          "subMin": 83,
+          "subMax": 233,
+          "averaging": "24-hour",
+          "impliedConc": 83.3,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "PM10": {
+          "sub": 184,
+          "subMin": 121,
+          "subMax": 315,
+          "averaging": "24-hour",
+          "impliedConc": 225.9,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
+        "NO2": {
+          "sub": 84,
+          "subMin": 25,
+          "subMax": 140,
+          "averaging": "24-hour",
+          "impliedConc": 67.3,
+          "impliedUnit": "µg/m³",
+          "concBasis": "implied-from-subindex"
+        },
         "NH3": {
           "sub": 9,
           "subMin": 2,
           "subMax": 15,
           "averaging": "24-hour",
           "impliedConc": 36,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "CO": {
-          "sub": 122,
-          "subMin": 73,
-          "subMax": 149,
-          "averaging": "8-hour",
-          "impliedConc": 3.8,
-          "impliedUnit": "mg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM2.5": {
-          "sub": 173,
-          "subMin": 83,
-          "subMax": 233,
-          "averaging": "24-hour",
-          "impliedConc": 82.1,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 83,
-          "subMin": 25,
-          "subMax": 140,
-          "averaging": "24-hour",
-          "impliedConc": 66.5,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
@@ -5182,87 +5243,21 @@
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "OZONE": {
-          "sub": 24,
-          "subMin": 18,
-          "subMax": 31,
-          "averaging": "8-hour",
-          "impliedConc": 24,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 185,
-          "subMin": 121,
-          "subMax": 315,
-          "averaging": "24-hour",
-          "impliedConc": 227.4,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        }
-      },
-      "stamp": {
-        "y": 2026,
-        "m": 12,
-        "d": 4,
-        "hh": 5,
-        "mi": 0,
-        "raw": "04-12-2026 05:00:00"
-      }
-    },
-    {
-      "station": "Lodhi Road, Delhi - IITM",
-      "lat": 28.588333,
-      "lng": 77.221667,
-      "aqi": 185,
-      "band": "Moderately Polluted",
-      "governing": "PM2.5",
-      "reported": [
-        "PM2.5",
-        "SO2",
-        "PM10",
-        "NO2"
-      ],
-      "notReported": [
-        "OZONE",
-        "CO",
-        "NH3",
-        "PB"
-      ],
-      "pollutants": {
-        "PM2.5": {
-          "sub": 185,
+        "CO": {
+          "sub": 114,
           "subMin": 73,
-          "subMax": 254,
-          "averaging": "24-hour",
-          "impliedConc": 85.6,
-          "impliedUnit": "µg/m³",
+          "subMax": 141,
+          "averaging": "8-hour",
+          "impliedConc": 3.1,
+          "impliedUnit": "mg/m³",
           "concBasis": "implied-from-subindex"
         },
-        "SO2": {
-          "sub": 15,
-          "subMin": 4,
-          "subMax": 40,
-          "averaging": "24-hour",
-          "impliedConc": 12,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "PM10": {
-          "sub": 176,
-          "subMin": 165,
-          "subMax": 206,
-          "averaging": "24-hour",
-          "impliedConc": 213.9,
-          "impliedUnit": "µg/m³",
-          "concBasis": "implied-from-subindex"
-        },
-        "NO2": {
-          "sub": 60,
-          "subMin": 19,
-          "subMax": 152,
-          "averaging": "24-hour",
-          "impliedConc": 48.2,
+        "OZONE": {
+          "sub": 22,
+          "subMin": 18,
+          "subMax": 29,
+          "averaging": "8-hour",
+          "impliedConc": 22,
           "impliedUnit": "µg/m³",
           "concBasis": "implied-from-subindex"
         }
@@ -5271,16 +5266,16 @@
         "y": 2026,
         "m": 12,
         "d": 4,
-        "hh": 5,
+        "hh": 6,
         "mi": 0,
-        "raw": "04-12-2026 05:00:00"
+        "raw": "04-12-2026 06:00:00"
       }
     }
   ],
   "check": {
-    "status": "same_observation",
-    "at": "2026-12-04T00:34:11.443Z",
-    "served_by": "data.gov.in mirror (resource 3b01bcb8)",
+    "status": "new_observation",
+    "at": "2026-12-04T00:40:19.077Z",
+    "served_by": "CPCB CAAQMS live feed (airquality.cpcb.gov.in/caaqms/rss_feed)",
     "previous_observation": "04-12-2026 05:00:00",
     "reason": null
   },
