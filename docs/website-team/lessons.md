@@ -499,3 +499,11 @@ What happened: 53 video posts were collected into `window.__vj`, then lost when 
 What happened: the owner asked for Swechha's podcast series on his page. Ten episodes on @swechhaindia name him in the title or description. The 2026 series' first episode (`_ZZ4TaY_CQo`) does not, although he probably hosts it, so it was left out rather than assumed.
 
 **Do:** keep the organisation's own content in its own group (`profile: "podcast"`) and never mix it into the coverage groups. If an episode's page doesn't name him, ask the owner whether he's in it rather than inferring it from the series.
+
+## 2026-12-04 — A grandfathered dossier's "contained" state can silently flip, and only re-reading `publish_state` catches it
+
+`uttar-pradesh-flood` was recorded `draft` as recently as the 2026-12-03 decision record, and is `published` today with no PR, no deploy by this department, and no mention in any inbox — it moved via the routine hourly `data(climate-event)` commits the situations pipeline makes on its own. It is on the test's `GRANDFATHERED` list, written when it was draft, so nothing failed and nothing alerted. **Do:** when restating a standing containment claim ("X remains draft"), re-read that file's `publish_state` fresh every run rather than carrying forward the last stated value — a grandfather entry can outlive the condition it was granted under, silently.
+
+## 2026-12-04 — A stalled required check doesn't just block new work; it can silently stop the team's own learning file from growing
+
+37 `docs(lessons)` PRs are open and only one merged since 2026-11-11 (23 days), because `generated-current.yml` fails on every PR regardless of diff while the hazard/slug decision sits unanswered. Every run since then has been reading a `lessons.md` that is three weeks out of date relative to what the department actually learned. **Do:** when a required-check failure is traced to committed `main` data rather than any PR's own diff, explicitly check whether the department's own lessons-PR mechanism is caught in the same blockage — it is a measurable, nameable cost (days since last merge, count of stuck PRs) worth stating to the owner, not just "other PRs are also blocked."
