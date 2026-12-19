@@ -499,3 +499,7 @@ What happened: 53 video posts were collected into `window.__vj`, then lost when 
 What happened: the owner asked for Swechha's podcast series on his page. Ten episodes on @swechhaindia name him in the title or description. The 2026 series' first episode (`_ZZ4TaY_CQo`) does not, although he probably hosts it, so it was left out rather than assumed.
 
 **Do:** keep the organisation's own content in its own group (`profile: "podcast"`) and never mix it into the coverage groups. If an episode's page doesn't name him, ask the owner whether he's in it rather than inferring it from the series.
+
+## 2026-12-09 — A `for`-loop in Bash is refused under this role's don't-ask sandboxing; issue one command per item instead
+
+Attempting `for n in 205 231 232 ...; do gh pr view $n ...; done` was refused outright this run (consistent with the 2026-12-08 report's own header noting `for n in` × 1 refused). Seven separate `gh pr view <n> --json ...` calls, one per PR, succeeded cleanly and returned the same information. **Do:** when a check needs repeating across a known small list (PR numbers, filenames), issue one Bash call per item rather than a shell loop — the loop construct itself is what gets refused, not the underlying command.
