@@ -499,3 +499,9 @@ What happened: 53 video posts were collected into `window.__vj`, then lost when 
 What happened: the owner asked for Swechha's podcast series on his page. Ten episodes on @swechhaindia name him in the title or description. The 2026 series' first episode (`_ZZ4TaY_CQo`) does not, although he probably hosts it, so it was left out rather than assumed.
 
 **Do:** keep the organisation's own content in its own group (`profile: "podcast"`) and never mix it into the coverage groups. If an episode's page doesn't name him, ask the owner whether he's in it rather than inferring it from the series.
+
+## 2026-12-14 — A subprocess-heavy test file can flake on a *different* individual test each day, which is stronger evidence of load-contention than one test flaking twice
+
+`lib/website-team-filed-for-you.test.ts` timed out on `★ golden: department=fundraising…` on 2026-12-13 and on `★ an unreadable store never wakes…` on 2026-12-14 — two different tests, same file, same `rig()` helper (`spawnSync('bash', [on-change.sh], ...)` at every call site), same default 5000ms budget, same full-suite-contention shape already fixed elsewhere twice (`lib/website-team-land-lessons.test.ts`, `lib/vercel-ignore-build.test.ts`, both via an explicit `}, 20000)` per test). This file alone took 876 of the suite's ~950 total seconds — further evidence this is suite-load contention, not an assertion bug.
+
+**Do:** when a known flake class recurs on a *new* individual test within an already-flagged file, don't just log another instance — check whether the file ever actually received the established fix (an explicit per-test timeout). Here it hadn't, in any revision, despite two sibling files already carrying the fix and being named in two prior lessons. Filed as an execution brief this run rather than a third log entry.
