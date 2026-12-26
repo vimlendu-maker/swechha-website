@@ -499,3 +499,9 @@ What happened: 53 video posts were collected into `window.__vj`, then lost when 
 What happened: the owner asked for Swechha's podcast series on his page. Ten episodes on @swechhaindia name him in the title or description. The 2026 series' first episode (`_ZZ4TaY_CQo`) does not, although he probably hosts it, so it was left out rather than assumed.
 
 **Do:** keep the organisation's own content in its own group (`profile: "podcast"`) and never mix it into the coverage groups. If an episode's page doesn't name him, ask the owner whether he's in it rather than inferring it from the series.
+
+## 2026-12-19 — A timeout test can fail on a different sub-test in isolation than under full-suite load, and take 10x normal time doing it
+
+`lib/website-team-auth-preflight.test.ts` and `lib/website-team-filed-for-you.test.ts` each failed once under full `npm test` and once again when re-run as just those two files — but on different named sub-tests each time, and the 2-file isolated run took 635 seconds for 59 tests (should be single-digit seconds). The existing 2026-09-26/10-08 lessons describe a *full-suite-contention* flake pattern; this is a different shape — even an isolated 2-file run was ~100x its normal duration, which points at session-wide machine load (not multi-process contention from the rest of the suite) as the variable. 
+
+**Do:** when a subprocess-heavy test fails and the rerun also fails but on a *different* assertion, don't assume it's the same documented contention flake — check the wall-clock duration of the rerun itself. A rerun that also takes far longer than normal is evidence of ambient machine load, not a reproducible defect in the test or the code it exercises; report it as a duration anomaly rather than either a regression or a confirmed-flake dismissal.
