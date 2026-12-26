@@ -499,3 +499,9 @@ What happened: 53 video posts were collected into `window.__vj`, then lost when 
 What happened: the owner asked for Swechha's podcast series on his page. Ten episodes on @swechhaindia name him in the title or description. The 2026 series' first episode (`_ZZ4TaY_CQo`) does not, although he probably hosts it, so it was left out rather than assumed.
 
 **Do:** keep the organisation's own content in its own group (`profile: "podcast"`) and never mix it into the coverage groups. If an episode's page doesn't name him, ask the owner whether he's in it rather than inferring it from the series.
+
+## 2026-12-22 — A single owner-reserved test decision can freeze every PR in the repo, not just the ones about it
+
+`auto_merge` condition 4 ("generated-current.yml passes on the PR") is checked against the PR's own CI run, which inherits whatever is currently broken on `main`. `lib/active-situation.test.ts`'s recurring hazard-word-drift failure — explicitly reserved for the owner since 2026-09-30 — has been red on `main` long enough that 41 trivial `docs(lessons)` PRs, going back to 2026-09-29, have never been able to pass the required check and sit open, several genuinely un-landed for six+ weeks. Confirmed via `gh pr checks` on two PRs (fresh merge-ref, `current: fail` on both) rather than inferred from age or title.
+
+**Do:** when a test failure on `main` is correctly left for the owner because it's a content/editorial decision, say explicitly in the same escalation that it is also blocking *every other PR's* auto-merge path — the two costs are different in kind (one dossier's accuracy vs. the whole department's throughput) and only one of them is obviously urgent from the test's own failure message.
