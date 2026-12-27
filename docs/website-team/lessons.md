@@ -499,3 +499,9 @@ What happened: 53 video posts were collected into `window.__vj`, then lost when 
 What happened: the owner asked for Swechha's podcast series on his page. Ten episodes on @swechhaindia name him in the title or description. The 2026 series' first episode (`_ZZ4TaY_CQo`) does not, although he probably hosts it, so it was left out rather than assumed.
 
 **Do:** keep the organisation's own content in its own group (`profile: "podcast"`) and never mix it into the coverage groups. If an episode's page doesn't name him, ask the owner whether he's in it rather than inferring it from the series.
+
+## 2026-12-27 — A CI log and a live file read of the same data file can disagree within the hour, because the climate-event detector commits faster than an investigation takes
+
+Reading `gh run view --log-failed` for the push that triggered today's `generated-current.yml` failure showed `tamil-nadu-landslide.json`'s hazard resolving to `cyclone`. Reading the same file directly ~35 minutes later showed `hazard: "flood"`. Both were true — an intervening automated `data(climate-event)` commit landed between the CI run and my file read, confirmed by `git merge-base --is-ancestor` on the two commits. Neither reading was wrong; citing either alone as "the current state" would have been stale by the time it reached a report.
+
+**Do:** when diagnosing a live climate-event test failure, treat a CI log's printed values as "true at that commit," not "true now" — re-read the data file fresh immediately before writing the finding, and if the two disagree, say so rather than picking one. This is an hour-scale sharpening of the existing "situation clock" lesson, not a new mechanism.
