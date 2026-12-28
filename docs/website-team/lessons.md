@@ -499,3 +499,9 @@ What happened: 53 video posts were collected into `window.__vj`, then lost when 
 What happened: the owner asked for Swechha's podcast series on his page. Ten episodes on @swechhaindia name him in the title or description. The 2026 series' first episode (`_ZZ4TaY_CQo`) does not, although he probably hosts it, so it was left out rather than assumed.
 
 **Do:** keep the organisation's own content in its own group (`profile: "podcast"`) and never mix it into the coverage groups. If an episode's page doesn't name him, ask the owner whether he's in it rather than inferring it from the series.
+
+## 2026-12-28 — A timeout fix that worked once is not permanent; it has an expiry as the suite grows
+
+`lib/website-team-auth-preflight.test.ts` already carries explicit `}, 20000)` timeouts (added 2026-10-02, PR #240) on the specific test that failed today — and it still timed out, at exactly 20000ms, under today's full-suite run. The suite has grown from roughly 700 to 1343 tests since that fix landed; the contention the fix was sized against is no longer the contention that exists. This sharpens the 2026-10-08 "load-contention class" lesson: that lesson said rerun-before-reporting is the right response to an isolated flake, but it did not say a previously-applied numeric fix stays correct as the suite's own subprocess-test population keeps growing.
+
+**Do:** when a subprocess-heavy test file already has an explicit timeout and still times out at that exact value under a full-suite run, don't treat it as evidence the file needs a brief — treat it as evidence the fixed value itself may need revisiting globally (a `vitest.config` level timeout bump for subprocess-tagged files, say), and say so rather than filing a per-file bump that will need redoing again at the next suite-size milestone. Not actioned this run because every branch is refused for an unrelated reason (the active-situation gate) regardless.
