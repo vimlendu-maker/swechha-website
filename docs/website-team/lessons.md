@@ -499,3 +499,7 @@ What happened: 53 video posts were collected into `window.__vj`, then lost when 
 What happened: the owner asked for Swechha's podcast series on his page. Ten episodes on @swechhaindia name him in the title or description. The 2026 series' first episode (`_ZZ4TaY_CQo`) does not, although he probably hosts it, so it was left out rather than assumed.
 
 **Do:** keep the organisation's own content in its own group (`profile: "podcast"`) and never mix it into the coverage groups. If an episode's page doesn't name him, ask the owner whether he's in it rather than inferring it from the series.
+
+## 2026-12-21 — A failed brief's cause can be the network, not the diagnosis, and the activity log says so explicitly
+
+Yesterday's two execution briefs both failed, and it would have been easy to read that as "the diagnosis needs more work." Reading `~/.swechha-ai/activity.jsonl` directly showed `website-20261220-0003` failed with `reason: "network", detail: "...ENOTFOUND"` — a DNS/connectivity outage before any tool call ran — and this run's own two earlier scheduled attempts (08:31, 09:33 IST) were refused with `reason: "network-unreachable", host: "github.com"` for the same window. **Do:** before treating a failed brief as evidence the fix or the brief was wrong, read the specialist's actual failure reason in the activity log (per the 2026-10-15 lesson) — a `reason: network` entry is infrastructure, and the correct response is a plain retry of the identical brief, not a re-diagnosis.
