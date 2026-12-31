@@ -499,3 +499,9 @@ What happened: 53 video posts were collected into `window.__vj`, then lost when 
 What happened: the owner asked for Swechha's podcast series on his page. Ten episodes on @swechhaindia name him in the title or description. The 2026 series' first episode (`_ZZ4TaY_CQo`) does not, although he probably hosts it, so it was left out rather than assumed.
 
 **Do:** keep the organisation's own content in its own group (`profile: "podcast"`) and never mix it into the coverage groups. If an episode's page doesn't name him, ask the owner whether he's in it rather than inferring it from the series.
+
+## 2026-12-18 — A stale "passing" check on an old PR is not evidence it would pass today
+
+`gh pr checks 266` showed `current: pass`, but that run dates to 2026-10-22 and `merge-ref / can the gate run`'s own message says the merge ref is stale and GitHub hasn't refreshed it. Because `execute.sh`'s test gate runs the *whole* suite against whatever `main` currently is, and `main` has carried two live, owner-reserved `lib/active-situation.test.ts` failures since 2026-11-26, any fresh CI run on #266 or #272 today would fail for a reason that has nothing to do with either PR's own diff (`docs/AIR-LOCAL-PUBLISHER.md`, `scripts/air-local-publish.sh`). This extends the 2026-12-17 finding ("the gate blocks PR *creation*, not just merging") one step further: it also makes an *existing*, previously-clean PR's green check untrustworthy the moment enough time passes for `main` to have drifted underneath it.
+
+**Do:** before recommending a rebase-and-merge for an old "all green" PR, check the age of its passing check against how long `main` has been carrying a known pre-existing failure — a pass from before the failure started is not a pass now, and rebasing it will not fix what's blocking it.
