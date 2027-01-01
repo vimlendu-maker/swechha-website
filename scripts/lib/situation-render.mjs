@@ -136,7 +136,7 @@ ${rows.slice(0, 6).map(([k, c]) => {
           ${disagree
     ? `<span class="cap as-card-sp">Outlets report ${n0(sp.min)}&ndash;${n0(sp.max)} &middot;
             ${sp.outlets} source${sp.outlets === 1 ? '' : 's'}</span>`
-    : `<span class="cap as-card-sp">${sp ? `${sp.outlets} source${sp.outlets === 1 ? '' : 's'}, agreeing` : 'one source'}</span>`}
+    : `<span class="cap as-card-sp">${sp && sp.outlets > 1 ? `${sp.outlets} sources, agreeing` : 'one source'}</span>`}
         </div>`;
   }).join('\n')}
 ${ownerFigures.length ? `        ${ownerFigures.map((f) => `<div class="as-card as-card-owner">

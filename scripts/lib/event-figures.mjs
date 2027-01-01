@@ -56,7 +56,7 @@
    sixth independent total would double-count people. */
 const METRICS = {
   deaths: {
-    label: 'Confirmed dead',
+    label: 'Reported dead',
     words: ['dead', 'deaths', 'death', 'killed', 'die', 'died', 'dies', 'lives', 'bodies',
       'fatalities', 'perished'],
     indianOf: 'indians_dead',
@@ -309,6 +309,19 @@ export function figuresFromText(text) {
     return OFFICIAL_VOICE.some((word) => w.includes(word));
   };
 
+  /* A HEADLINE THAT CLOSES A CASE IS NOT A COUNT OF THE MISSING. "Bodies of 2
+     missing South Koreans identified" and "541 missing people officially
+     declared dead" both put a numeral beside the word, and both mean those
+     people are NOT missing any more. Seven such headlines made the homepage say
+     "2 reported missing" for a flood with over a thousand unaccounted for.
+     Only the same clause counts, so "2 bodies found, 30 missing" still reads 30. */
+  const accountedFor = (at, len) => {
+    const before = low.slice(Math.max(0, at - 30), at);
+    const after = low.slice(at + len, at + len + 90).split(/[,;:.\d]/)[0];
+    return /\b(?:bod(?:y|ies)|remains) of\b|\bidentif(?:y|ies|ied)\b/.test(before)
+      || /\b(?:declared dead|presumed dead|found|identified|recovered|rescued|located|traced)\b/.test(after);
+  };
+
   const push = (metric, value, hedge, i, span, at) => {
     /* One numeral serves one metric. Without this, "1,944 injured" reached
        both `injured` and, via a nearby word, something else. */
@@ -351,8 +364,12 @@ export function figuresFromText(text) {
     const spec = TOLL_SPECIFIC.filter((p) => abut.endsWith(p))
       .sort((a, b) => b.length - a.length)[0];
     if (spec) {
+      if (tollMetric(spec) === 'missing' && accountedFor(at, t.length)) continue;
+      /* "TOLL NEARS 6,000" IS THE OUTLET SAYING IT HAS NOT GOT THERE. The hedge
+         lives in the verb, so hedgeAt() never saw it and the homepage printed a
+         flat 6,000 dead off one such headline (1 January 2027). */
       push(isIndian ? METRICS[tollMetric(spec)].indianOf : tollMetric(spec),
-        v, hedge, i, span(i, 4), at);
+        v, hedge || (/ nears$/.test(spec) ? 'nearly' : null), i, span(i, 4), at);
       continue;
     }
 
@@ -376,6 +393,7 @@ export function figuresFromText(text) {
         if (def.words.includes(w)) { hit = metric; break; }
       }
     }
+    if (hit === 'missing' && accountedFor(at, t.length)) continue;
     if (hit) {
       push(isIndian ? METRICS[hit].indianOf : hit, v, hedge, i, span(i, reach + 1), at);
       continue;
@@ -466,6 +484,18 @@ function electLead(readings) {
     if (!priorMax || cand.value >= priorMax * (1 - AGREEMENT)) return cand;
   }
   return readings[0];
+}
+
+/** May this figure stand on its own at the front of the site? An extracted
+ *  count needs a second publisher within the agreement band; an official or a
+ *  person-entered one does not. The event's own page still prints a
+ *  single-outlet figure, attributed — the homepage has no room to attribute. */
+export function isCorroborated(claim) {
+  if (claim?.value == null) return false;
+  if (!claim.extracted || claim.status === 'official_estimate' || claim.status === 'confirmed') return true;
+  const near = (claim.readings || []).filter((r) => (
+    Math.abs(r.value - claim.value) <= AGREEMENT * Math.max(r.value, claim.value)));
+  return new Set(near.map((r) => r.publisher)).size >= 2;
 }
 
 /* ── THE PLACE GUARD ──────────────────────────────────────────────────────

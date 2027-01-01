@@ -122,6 +122,17 @@ const DERIVED = [
    has actually gone quiet and nothing that merely flickered. */
 const FADE_GRACE_HOURS = 24;
 
+/* ── HOW LONG ANY EVENT MAY BE CALLED ACTIVE ──────────────────────────────
+   The ladder above reads the freshness of the REPORTING. Aftermath is reported
+   for months: on 1 January 2027 the Nepal flood of 26 August was still "Active.
+   Being tracked now" on the homepage, on stories about reconstruction loans.
+   Past this age, counted from first detection, a derived status tops out at
+   stabilising and the event leaves the homepage. Its page stays. A person can
+   still hold one up with `situation_status`. */
+const ACUTE_DAYS = 30;
+const pastAcute = (e, now) => Boolean(e?.first_detected?.epochMs)
+  && now - e.first_detected.epochMs > ACUTE_DAYS * DAY;
+
 /* ── PUBLICATION IS A ONE-WAY DOOR ────────────────────────────────────────
    ★ THIS IS A COARSER GATE THAN statusOf(), AND IT COMES FIRST.
    `publish_state` decides whether the event has a public URL AT ALL:
@@ -401,6 +412,9 @@ export function statusOf(e, now = Date.now()) {
   const ageDays = (now - (e.last_updated?.epochMs ?? 0)) / DAY;
   for (const [days, status] of DERIVED) {
     if (ageDays <= days) {
+      if (SITUATION_STATUS[status].hero > 1 && pastAcute(e, now)) {
+        return { status: 'stabilising', ...SITUATION_STATUS.stabilising, source: 'derived', why: null };
+      }
       return { status, ...SITUATION_STATUS[status], source: 'derived', why: null };
     }
   }
@@ -438,7 +452,8 @@ export const AIR_FIRST_UNTIL = Date.parse('2027-01-25T00:00:00+05:30');
 
 export function homepageSlot(events = loadEvents(), now = Date.now()) {
   const eligible = events
-    .filter((e) => isCurrent(e, now) && inRotation(e, now))
+    .filter((e) => isCurrent(e, now) && inRotation(e, now)
+      && (e.situation_status || !pastAcute(e, now)))
     .map((e) => ({ e, st: statusOf(e, now), r: heroRank(e, now) }))
     .sort((a, b) => b.st.hero - a.st.hero || b.r.total - a.r.total
       || b.e.last_updated.epochMs - a.e.last_updated.epochMs);

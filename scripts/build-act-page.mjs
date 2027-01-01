@@ -647,7 +647,7 @@ const PAGE_CSS = `
    The bottom half is the site's hero figure -- .pic-body on farm/impact/about;
    without it the rail's labels ran into the ground change below them.
    NO BACKTICKS IN THIS BLOCK: it is inside a template literal. */
-.ac-mast{padding:clamp(20px,3vw,44px) 0 clamp(22px,2.8vw,36px)}
+.ac-mast{padding-top:clamp(20px,3vw,44px);padding-bottom:clamp(22px,2.8vw,36px)}
 .ac-standfirst{max-width:52ch;margin-top:var(--gap-row)}
 .ac-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);
   border-top:1px solid var(--hair);margin-top:var(--gap-row);padding-top:var(--gap-row)}
@@ -672,6 +672,7 @@ const PAGE_CSS = `
 .ac-fund-h{color:var(--ink)}
 .ac-fund-h a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
 .ac-fund-h a:hover{color:var(--mustard-ink)}
+.ac-acct-n svg{width:14px;height:14px;margin-left:5px;vertical-align:-2px}
 .ac-fund-h svg{width:14px;height:14px;flex:none}
 .ac-fund-p{margin-top:8px;max-width:56ch}
 @media (max-width:760px){.ac-ask{grid-template-columns:minmax(0,1fr)}}

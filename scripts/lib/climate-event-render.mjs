@@ -114,6 +114,11 @@ const HAZARD_LABEL = {
    below three screens of something with a completely different clock. This
    states that an event is live, gives the four figures that fit on one line,
    and gets out of the way — the board itself is one click down. */
+/* The hedge travels with the number. Both lists used to print the bare value,
+   so "toll nears 6,000" reached the page as "6000 dead". */
+const tollLine = (c) => `${c.hedge ? `${esc(c.hedge)} ` : ''}${Number(c.value).toLocaleString('en-IN')} `
+  + `reported dead${CLAIM_STATUS[c.status] ? `, ${esc(CLAIM_STATUS[c.status].label.toLowerCase())}` : ''}`;
+
 export function renderBanner(e) {
   const hazard = HAZARD_LABEL[e.hazard] || e.hazard;
   const deaths = e.impact?.deaths;
@@ -135,7 +140,7 @@ export function renderBanner(e) {
           <span class="cap ce-ban-m">${esc(e.location.text)}
             <i class="ce-sep">&middot;</i>updated ${stamp(e.last_updated.epochMs)}
             <i class="ce-sep">&middot;</i>${e.corroboration.independent_publishers} publisher${e.corroboration.independent_publishers === 1 ? '' : 's'}${e.corroboration.official_alerts ? `, ${e.corroboration.official_alerts} official alert${e.corroboration.official_alerts === 1 ? '' : 's'}` : ''}
-            ${deaths ? `<i class="ce-sep">&middot;</i>${esc(String(deaths.value))} dead, ${esc(CLAIM_STATUS[deaths.status]?.label.toLowerCase() || '')}` : '<i class="ce-sep">&middot;</i>no toll established'}</span>
+            ${deaths ? `<i class="ce-sep">&middot;</i>${tollLine(deaths)}` : '<i class="ce-sep">&middot;</i>no toll established'}</span>
         </span>
         <span class="ce-ban-go">The full situation ${ARROW}</span>
       </a>
@@ -199,8 +204,7 @@ export function renderMore(events, { exclude = null, now = Date.now(), heading =
             <span class="cap ce-more-m">${esc(HAZARD_LABEL[e.hazard] || e.hazard)}
               <i class="ce-more-sep">&middot;</i>${e.tier === 1 ? 'In India' : 'Regional'}
               <i class="ce-more-sep">&middot;</i>updated ${stamp(e.last_updated.epochMs)}${deaths
-      ? `<i class="ce-more-sep">&middot;</i>${esc(String(deaths.value))} dead, `
-        + `${esc(CLAIM_STATUS[deaths.status]?.label.toLowerCase() || '')}` : ''}</span>
+      ? `<i class="ce-more-sep">&middot;</i>${tollLine(deaths)}` : ''}</span>
           </span>
           <span class="ce-more-s${chip}"><i class="ce-more-dot" aria-hidden="true"></i>${esc(st.label)}<span class="sr"> &mdash; ${esc(st.line)}</span></span>
           <span class="ce-more-go" aria-hidden="true">${ARROW}</span>
@@ -212,7 +216,9 @@ export function renderMore(events, { exclude = null, now = Date.now(), heading =
 
 /* ── THE QUIET STATE ─────────────────────────────────────────────────────── */
 export function renderQuiet({ wetNow, total, seasonTo, checkedMs, headlines = [] }) {
-  const recent = headlines.slice(0, 3).map((h) => `<li class="ce-hl">
+  /* "LATEST" HAS TO BE RECENT. With nothing live this printed three August
+     headlines on 1 January. Older ones stay in the register below. */
+  const recent = headlines.filter((h) => checkedMs - Date.parse(h.published) < 30 * 86400000).slice(0, 3).map((h) => `<li class="ce-hl">
             <a class="ce-hl-t" href="${esc(h.link)}">${esc(h.title)}</a>
             <span class="cap ce-hl-p">${esc(h.publisher || 'unattributed')}${h.published ? ` &middot; ${esc(h.published)}` : ''}</span>
           </li>`).join('\n          ');
@@ -223,8 +229,10 @@ export function renderQuiet({ wetNow, total, seasonTo, checkedMs, headlines = []
           <p class="lbl ce-eyebrow">Current situation</p>
           <span class="ce-track ce-track-q"><i class="ce-dot" aria-hidden="true"></i>No major event being tracked</span>
         </div>
-        <h2 class="ce-h ce-h-q">${wetNow} of ${total} monitored cities are running above their own
-          rainfall normal${seasonTo ? ` this season, to ${esc(seasonTo)}` : ' this season'}.</h2>
+        <h2 class="ce-h ce-h-q">${seasonTo && checkedMs - Date.parse(seasonTo) > 7 * 86400000
+    ? `${wetNow} of ${total} monitored cities ended the last monsoon above their own rainfall normal`
+    : `${wetNow} of ${total} monitored cities are running above their own
+          rainfall normal this season${seasonTo ? `, to ${esc(seasonTo)}` : ''}`}.</h2>
         <p class="ce-said">Nothing in the last two days crossed this page&rsquo;s threshold for a
           major climate event in India or its immediate region. That is a statement about what was
           reported and what the alert feeds carried &mdash; not a guarantee that nothing happened.</p>
