@@ -2,6 +2,7 @@
    are the headlines that did it, and the rules that stop each one. */
 import { describe, expect, it } from 'vitest'
 import { consolidate, isCorroborated } from '../scripts/lib/event-figures.mjs'
+import { registerNamesPlace } from '../scripts/lib/climate-events.mjs'
 import { homepageSlot, statusOf } from '../scripts/lib/active-situation.mjs'
 
 const src = (title: string, publisher = 'A', id = publisher) =>
@@ -47,4 +48,10 @@ describe('an old event is not active because it is still written about', () => {
   it('lets a person hold one up', () => {
     expect(homepageSlot([ev(126, { situation_status: 'active' })], now).slot).not.toBeNull()
   })
+})
+
+it('reads J&K as Kashmir, and still refuses a register about somewhere else', () => {
+  const page = (title: string) => ({ location: { text: 'Kashmir' }, sources: [{ id: 'n1', title }] })
+  expect(registerNamesPlace(page('J&K Avalanche And Landslide Death Toll Rises To 24'))).toBe(true)
+  expect(registerNamesPlace(page('Nepal Flash Flood Death Toll Rises to 469'))).toBe(false)
 })
