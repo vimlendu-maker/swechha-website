@@ -279,8 +279,8 @@ const EMAIL = A.start.email;
 const cta = (way, formLabel, mailSubject) => {
   const f = CH[way]?.form;
   return f
-    ? `<a class="b b-1" href="${f}" rel="noopener" target="_blank">${esc(formLabel)}<span class="sr"> (a form on Google Forms, opens in a new tab)</span> ${ARROW}</a>`
-    : `<a class="b b-1" href="mailto:${esc(EMAIL)}?subject=${encodeURIComponent(mailSubject)}">${esc(mailSubject)} ${ARROW}</a>`;
+    ? `<a class="b b-1" data-umami-event="act-${way}" href="${f}" rel="noopener" target="_blank">${esc(formLabel)}<span class="sr"> (a form on Google Forms, opens in a new tab)</span> ${ARROW}</a>`
+    : `<a class="b b-1" data-umami-event="act-${way}" href="mailto:${esc(EMAIL)}?subject=${encodeURIComponent(mailSubject)}">${esc(mailSubject)} ${ARROW}</a>`;
 };
 
 /* ── THE ASK, ON THE PARTNER BAND (AD-27.14 → AD-27.18). ─────────────────

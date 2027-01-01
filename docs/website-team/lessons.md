@@ -519,3 +519,8 @@ What to do: after 30 days a derived status tops out at "stabilising" and the eve
 
 Approved by the owner: people, places, journeys and the farm go to COLOUR (the top reading band and archive photos stay black and white), homepage first; the homepage is reordered with who we are and impact straight after the top reading, and the 27-year archive wall is removed; four live features (24-hour air line, your city's air, a month of Delhi air, next dates to join, hidden while there are none). Corrections publish at once; the redesign waits for the owner's approval on a preview.
 What to do: the black-and-white-only rule for photographs is SUPERSEDED for those subjects.
+
+## 2027-01-01 — homepage rebuild: what the new page must keep
+
+What happened: the homepage went from 12.6 laptop screens to 9.3. The ticker, the archive wall and the separate work, projects, campaigns and Green the Map bands were folded into fewer bands. Two traps: `<img>` with `width`/`height` attributes ignores `aspect-ratio` unless CSS also sets `height`, so photographs stretched to their natural height; and a slide marked `hidden` still shipped its stale figure in the markup.
+What to do: give every new photograph an explicit CSS height. Retired slides are now stripped from the shipped page, not only hidden. `build-work-pages.mjs` reads project, journey and campaign names out of the homepage by class (`w7-pj-*`, `w7-jr-t`, `w7-ce-t`, `w7-ce-evn`): keep those classes on the names.

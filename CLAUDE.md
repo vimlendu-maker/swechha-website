@@ -139,10 +139,16 @@ the above applies to them. Measured on this commit, not asserted:
   The teal/coral/ochre/indigo hexes above appear in **0 served files**. Hue
   carries meaning in this lane — see
   `docs/design/BRANDING-2026-08-21-frozen-language.md` §3.1 before using any.
-- **Every photograph is black and white.** `class="duo"` (a luminance matrix
-  plus a warm tone ramp) appears 225 times; selective colour is retired and
-  `filter:url(#sig…)` appears **0** times, so the `signal` field on
-  `heroImageSchema` is dead surface. Do not build on it.
+- **People and places are in colour; the evidence is black and white** (owner,
+  1 January 2027, replacing black-and-white-only). The homepage's top reading
+  band, archive scans and satellite frames keep `class="duo"`; photographs of
+  people, journeys, work and the farm do not carry it, and get no dot screen.
+  The homepage has moved; inner pages still carry `duo` until they are redone.
+  `filter:url(#sig…)` appears **0** times and `signal` on `heroImageSchema` is
+  dead surface. Do not build on it.
+- **The homepage's live parts** (24-hour line, city picker, month of Delhi, next
+  dates) are `scripts/lib/home-live.mjs`, written in by `build-hero.mjs` every
+  hour. Dates to join go in `data/next-dates.json`; the block hides when empty.
 - **Each page carries its own `<style>`**, composed from the generator's own
   `pageCss` plus `SHARED_PAGE_CSS` in `scripts/lib/situation-shell.mjs`. There is
   no shared stylesheet to edit, and scoping new CSS to one section is what stops

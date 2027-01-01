@@ -50,11 +50,12 @@
    Usage:  node scripts/build-hero.mjs [--check]
            --check reports what would change and writes nothing.
    ═══════════════════════════════════════════════════════════════════════════ */
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import * as S from './lib/situation-shell.mjs';
 import { withSocialImage } from './lib/social-image.mjs';
 import { stampLastmod } from './lib/lastmod.mjs';
+import { cityPicker, datesHtml, dayLine, monthDays, monthGrid, nextDates, readRows } from './lib/home-live.mjs';
 import { homepageSlot, situationHref, TYPE_LABEL } from './lib/active-situation.mjs';
 import { isCorroborated, METRIC_ORDER, METRIC_LABEL, METRIC_SHORT, HAZARD_SHORT, eventName } from './lib/event-figures.mjs';
 
@@ -491,64 +492,6 @@ if (rainNormal === null) {
   }
 }
 
-/* ── THE TICKER'S AIR CELL IS A READING TOO (AD-27.6-A) ─────────────────
-   IT WAS THE LAST HAND-TYPED AQI ON THE SITE and it was wrong: the cell read
-   387 while the hero four hundred lines above it read 311 and /now/air read
-   311. Nobody saw it because the D-24.1 runtime script overwrote the cell on
-   every load — so the defect was invisible with JavaScript on and shipped in
-   the markup with JavaScript off. AD-27.6-A retires that script (nothing on
-   this page may repaint a reading), which turns an invisible defect into a
-   visible one unless the build writes the cell. So the build writes the cell.
-
-   THE ARIA LABEL MOVES WITH THE NUMBER, both or neither: it hardcodes the
-   value, so updating one and not the other hands a screen reader 387 while
-   the screen says 311 — the same class of bug one level down.
-   THE RED IS THE BREACH, not a decoration, so `is-over` follows the reading
-   rather than staying where a previous value left it.
-
-   This is the one edit outside a slide's panel, so it is applied to the
-   whole file rather than through the SLIDES loop, and it carries the same
-   matched-exactly-once rule everything else here does. */
-{
-  const over = airAqi > airLimit;
-  const TICKER = [
-    [/(id="tk-air" href="\/now\/air" aria-label="Delhi's air, )[\d.,]+( air quality index, )(?:over|within) the limit(")/,
-      `$1${airAqi}$2${over ? 'over' : 'within'} the limit$3`, 'ticker: the aria-label'],
-    [/(<span class="s-ticker-v)(?: is-over)?(" id="tk-air-v"><b>)[^<]*(<\/b>)/,
-      `$1${over ? ' is-over' : ''}$2${airAqi}$3`, 'ticker: the figure and its breach class'],
-  ];
-  for (const [re, to, label] of TICKER) {
-    const hits = src.match(new RegExp(re.source, 'g'));
-    if (!hits || hits.length !== 1) {
-      fail(`${label} matched ${hits ? hits.length : 0} times, expected exactly 1 — the markup moved`);
-      continue;
-    }
-    src = src.replace(re, to);
-    ok(`${'tk-air'.padEnd(10)} ${label}`);
-  }
-}
-
-/* ── THE TICKER'S CLIMATE CELL FOLLOWS THE CURRENT EVENT ────────────────
-   ★ IT WAS THE LAST HAND-TYPED READING ON THIS PAGE, and it had the same
-   defect the air cell had before AD-27.6-A: "13 days / Mangaluru" was typed
-   into the markup with no id, so no build step could reach it and no gate
-   cross-checked it against data/climate-india.json. It would have gone stale
-   silently the first time that figure moved.
-
-   It now carries two jobs, and which one it does depends on the world:
-
-     an event is current   the cell names it — the hazard and the place — and
-                           links into /now/climate-event, which is opening on
-                           the same event. The homepage is where most people
-                           arrive, so a disaster that the situation page is
-                           leading on cannot be absent from the front door.
-     nothing is current    it falls back to the archive reading, computed from
-                           the dataset rather than typed, so it can no longer
-                           drift from it.
-
-   ★ THE ARIA LABEL MOVES WITH THE CELL, both or neither — the same rule the
-   air cell above follows, for the same reason. */
-
 /* ═══ THE ACTIVE-SITUATION SLIDE ═════════════════════════════════════════
    ★ WHAT THIS CLOSES. When a regional disaster was being tracked, the
    homepage's only mention of it was one ticker cell reading "Glacial flood /
@@ -615,8 +558,7 @@ function setLcp(html, toSatellite) {
   });
 }
 
-/* Read once and shared: the ticker cell below needs the same answer, and two
-   calls could in principle straddle a midnight that ages the event out. */
+
 const HOMEPAGE = homepageSlot();
 
 {
@@ -840,125 +782,32 @@ const HOMEPAGE = homepageSlot();
   }
 }
 
+
+/* ── THE LIVE PARTS ───────────────────────────────────────────────────────
+   Delhi's last 24 hours, the city picker, a month of Delhi and the next dates.
+   Rendered by lib/home-live.mjs, each into one element on one line, so the
+   line count holds. Nothing here is typed: a part with too little data is
+   hidden, never drawn thin. This replaced the ticker on 1 January 2027. */
 {
-  /* ★ THE SAME LIFECYCLE AS THE SLIDE, AND NOT `currentEvent()`.
-     currentEvent() answers "is an event inside its evidence window", which
-     knows nothing about `situation_status` — so demoting an event hid the
-     slide and left this cell still naming it and still linking to it. Tested
-     by demotion and read off the artefact. One decision, one caller. */
-  const ev = HOMEPAGE.event;
-  const HAZ = {
-    glof: 'Glacial flood', cloudburst: 'Cloudburst', flood: 'Flood',
-    landslide: 'Landslide', cyclone: 'Cyclone', extreme_rain: 'Extreme rain',
+  const dir = join(S.ROOT, 'data/air-history');
+  const files = readdirSync(dir).filter((f) => /^delhi-\d{4}-\d\d\.ndjson$/.test(f)).sort().slice(-2);
+  const rows = readRows(files.map((f) => readFileSync(join(dir, f), 'utf8')).join('\n'));
+  const line = dayLine(rows, airLimit);
+  const city = cityPicker(J('air-india.json'), airLimit);
+  const month = monthGrid(monthDays(rows), airLimit);
+  const dates = nextDates(J('next-dates.json'), Date.now());
+  const put = (id, cls, html, note) => {
+    const re = new RegExp(`^( *)<div (?:class="${cls}" )?id="${id}"[^>]*>.*</div>$`, 'gm');
+    const hits = src.match(re);
+    if (!hits || hits.length !== 1) { fail(`#${id} matched ${hits ? hits.length : 0} times, expected exactly 1`); return; }
+    if (html && html.includes('\n')) { fail(`#${id}: the part is not one line`); return; }
+    src = src.replace(re, (_, pad) => `${pad}<div ${cls ? `class="${cls}" ` : ''}id="${id}"${html ? '' : ' hidden'}>${html || ''}</div>`);
+    ok(`${id.padEnd(10)} ${html ? note : 'nothing to show, hidden'}`);
   };
-  const name = ev ? (HAZ[ev.hazard] || 'Climate event') : 'Climate Event';
-  const value = ev ? ev.location.text.split(',')[0].trim() : `${climateDays} days`;
-  const aria = ev
-    ? `Climate event, ${(HAZ[ev.hazard] || 'event').toLowerCase()} at ${ev.location.text}, `
-      + `${ev.tier === 1 ? 'in India' : 'in the region upstream of India'}, being tracked`
-    : `Climate event, ${climateDays} days over India's heavy-rain threshold in one city in ${climateYear}`;
-
-  const CLIMATE = [
-    /* ★ THE HREF IS THE EVENT'S OWN PAGE WHEN THERE IS ONE, AND THAT WAS THE
-       DEFECT. This cell said "Glacial flood / Nepal" and linked to
-       `/now/climate-event` — the standing rainfall archive. A reader told on the
-       front page that a disaster was happening, who clicked, arrived at a page
-       about how many days over 64.5mm one city had in 2025. */
-    [/(id="tk-climate" href=")[^"]*(" aria-label=")[^"]*(")/,
-      `$1${ev ? situationHref(ev) : '/now/climate-event'}$2${aria}$3`,
-      'ticker: the href and the aria-label'],
-    [/(<span class="lbl s-ticker-name" id="tk-climate-n">)[^<]*(<\/span>)/,
-      `$1${name}$2`, 'ticker: the cell name'],
-    [/(<span class="s-ticker-v)(?: is-over)?(" id="tk-climate-v"><b>)[^<]*(<\/b>)/,
-      `$1 is-over$2${value}$3`, 'ticker: the figure'],
-  ];
-  for (const [re, to, label] of CLIMATE) {
-    const hits = src.match(new RegExp(re.source, 'g'));
-    if (!hits || hits.length !== 1) {
-      fail(`${label} matched ${hits ? hits.length : 0} times, expected exactly 1 — the markup moved`);
-      continue;
-    }
-    src = src.replace(re, to);
-    ok(`${'tk-climate'.padEnd(10)} ${label}`);
-  }
-}
-
-/* ── THE TICKER HEAD CARRIES NO CLOCK, AND THIS IS WHAT KEEPS IT THAT WAY
-   (AD-27.6-C) ─────────────────────────────────────────────────────────
-   THE DEFECT THIS CLOSES. The head shipped `data-at="07:00"` on
-   `.s-ticker-stamp` and rendered "Saturday, 22 August 2026, 07:00 IST" over
-   an air cell reading 307 — the 03:00 IST, 23 August observation. A day and
-   four hours behind its own contents, because the hour was hard-coded and
-   at() puts a clock time that has not arrived yet on yesterday. That was
-   sound when the strip was rebuilt once a day at a fixed hour. AD-27.6-A
-   rebuilds air HOURLY, so a fixed clock cannot follow the reading.
-
-   WHY A GATE RATHER THAN AN INJECTION. Writing the freshest hour in here on
-   every build would keep the stamp in step with the air cell, and it is what
-   the obvious fix looks like — but it would keep asserting one read time over
-   six cadences (hourly, monthly grab, seasonal, 2001-2025 cumulative,
-   completed year, and a record that is not a reading at all). AD-05 R4 took
-   the LIVE dot off this same line for exactly that reason. So the clock is
-   GONE, and the only thing left to enforce is that it stays gone: an absent
-   stamp cannot drift from the air cell, and a stamp that cannot be added back
-   without failing the build cannot quietly return in six months.
-
-   IT READS THE HEAD, NOT THE WHOLE FILE. The hero's two dated readings use
-   data-at legitimately and are outside this block. */
-{
-  const open = src.indexOf('<div class="s-ticker-head">');
-  /* COMMENTS STRIPPED FIRST, and that is not a loophole — it is the only way
-     the removal can be documented where it happened. The note beside this head
-     quotes the deleted `data-at="07:00"`, the stamp's class and the wrong date
-     it rendered, because that is the evidence for why it is gone. A gate that
-     fired on its own explanation would be paid off by deleting the
-     explanation, which is the opposite of what it is for. Markup is what
-     reaches the reader, so markup is what is tested. */
-  const head = open < 0 ? ''
-    : src.slice(open, src.indexOf('<div class="s-ticker-frame">')).replace(/<!--[\s\S]*?-->/g, '');
-  if (!head) {
-    fail('ticker head: <div class="s-ticker-head"> is not in home.html — the gate cannot run');
-  } else {
-    const MONTHS = /\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b/;
-    const banned = [
-      [/data-at\s*=/, 'a data-at attribute'],
-      [/s-ticker-stamp/, 'the .s-ticker-stamp element'],
-      [/s-ticker-date/, 'the .s-ticker-date element'],
-      [/\b(?:[01]?\d|2[0-3]):[0-5]\d\b/, 'a clock time'],
-      [MONTHS, 'a month name'],
-    ].filter(([re]) => re.test(head));
-    if (banned.length) {
-      fail('ticker head: it carries ' + banned.map(([, what]) => what).join(' and ')
-        + '. AD-27.6-C: no page-level read time may appear over this strip — it mixes six '
-        + 'cadences and no single hour is true of them. Each cell links to the page that '
-        + 'dates its own reading. If a date genuinely belongs here, overturn AD-27.6-C first.');
-    } else {
-      ok('ticker head no clock, no date, no data-at (AD-27.6-C)');
-    }
-  }
-
-  /* THE CLAIM THIS CHECKED IS GONE; THE STRUCTURAL FACT IT RELIED ON IS NOT.
-     The head used to carry "Each reading is dated on its own page" and a count
-     line reading "Five in window · one record", and this block existed because
-     the first was a checkable claim. The 10 September 2026 copy pass struck
-     both: a routing fact is not a statement about the work, and "in window" is
-     this build's own state vocabulary, not English.
-
-     THE ASSERTION STAYS, INVERTED FROM A CLAIM-CHECK TO A SHAPE-CHECK. Five of
-     the six cells must still link to a situation page — that is what makes the
-     strip a set of readings rather than a set of pictures, and AD-27.6-C's
-     whole argument for carrying no page-level clock is that each cell's own
-     page dates itself. If that stops being true the strip is wrong whether or
-     not a sentence above it says so. */
-  const cells = [...src.matchAll(/<a class="s-ticker-cell[^"]*"[^>]*?href="([^"]+)"/g)].map((m) => m[1]);
-  const readings = cells.filter((h) => h.startsWith('/now/'));
-  if (readings.length < 5) {
-    fail(`ticker cells: only ${readings.length} of the ${cells.length} link to a situation page `
-      + 'that dates its own reading. AD-27.6-C lets this strip carry no clock of its own '
-      + 'precisely because each cell has one; below five that stops being true.');
-  } else {
-    ok(`ticker cells  ${readings.length} reading cells link to a dated page, ${cells.length - readings.length} record cell`);
-  }
+  put('hx-day', '', line?.html, line?.said);
+  put('hx-pick', '', city.html, `${city.n} cities, opens on ${city.first[0]}`);
+  put('hx-month', '', month?.html, month?.said);
+  put('dates', 'hx-dates', dates.length ? datesHtml(dates) : '', `${dates.length} coming up`);
 }
 
 /* ── THE ORGANIZATION JSON-LD (AD-27.50) ────────────────────────────────
@@ -1192,10 +1041,23 @@ if (linesAfter !== linesBefore) {
 const countTags = (h) => ['<style', '</style>', '<script', '</script>', '<body', '</html>']
   .map((t) => (h.match(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi')) || []).length)
   .join('/');
-const ship = S.shipDocument(src);
-if (countTags(ship) !== countTags(src)) {
+/* A SLIDE THAT IS OUT OF THE DECK DOES NOT SHIP. `hidden` takes it off the
+   screen but left its last figure in the page for a search engine to quote:
+   "6,000 dead" was still in the markup after the slide was retired. The source
+   keeps it, so it returns whole when its data does. */
+const shipSrc = (() => {
+  let h = src;
+  for (const id of [SIT_ID, ...SLIDES.map((s) => s.id)]) {
+    const r = panelRange(h, id);
+    if (!r || !/^[^>]*\shidden\b/.test(h.slice(h.lastIndexOf('<div', h.indexOf(`id="${id}"`))))) continue;
+    h = h.slice(0, h.lastIndexOf('<div', h.indexOf(`id="${id}"`))) + h.slice(r[1] + '</div>'.length);
+  }
+  return h;
+})();
+const ship = S.shipDocument(shipSrc);
+if (countTags(ship) !== countTags(shipSrc)) {
   console.error(`\nREFUSING TO WRITE: the strip changed the document's tag counts `
-    + `(${countTags(src)} -> ${countTags(ship)}). shipDocument() finds <style> and <script> `
+    + `(${countTags(shipSrc)} -> ${countTags(ship)}). shipDocument() finds <style> and <script> `
     + 'bodies by regex, so a literal </script> inside a JS string ends a match early and '
     + 'truncates the page. Find it and move it out of the string.');
   process.exit(1);

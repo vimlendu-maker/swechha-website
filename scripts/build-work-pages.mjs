@@ -1164,9 +1164,9 @@ const homeAnchors = new Set([...homeHtml.matchAll(/<section[^>]*\sid="([^"]+)"/g
    does, and the build says which.                                          */
 const grab = (re) => [...homeHtml.matchAll(re)].map(m => m[1].replace(/&rsquo;/g, "\u2019").replace(/&nbsp;/g, ' ').trim());
 const HOME_ORDER = {
-  projects: grab(/<h3 class="w7-pj-(?:rt|t)">([^<]+)<\/h3>/g),
+  projects: grab(/<h[34] class="w7-pj-(?:rt|t)">([^<]+)<\/h[34]>/g),
   journeys: grab(/<h3 class="w7-jr-t">([^<]+)<\/h3>/g),
-  campaigns: grab(/<h3 class="w7-ce-t">([^<]+)<\/h3>/g),
+  campaigns: grab(/<h[34] class="w7-ce-t">([^<]+)<\/h[34]>/g),
   events: grab(/<span class="w7-ce-evn">([^<]+)<\/span>/g),
 };
 for (const [k, list] of Object.entries(HOME_ORDER)) {
