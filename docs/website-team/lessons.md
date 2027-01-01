@@ -519,3 +519,7 @@ What to do: after 30 days a derived status tops out at "stabilising" and the eve
 
 Approved by the owner: people, places, journeys and the farm go to COLOUR (the top reading band and archive photos stay black and white), homepage first; the homepage is reordered with who we are and impact straight after the top reading, and the 27-year archive wall is removed; four live features (24-hour air line, your city's air, a month of Delhi air, next dates to join, hidden while there are none). Corrections publish at once; the redesign waits for the owner's approval on a preview.
 What to do: the black-and-white-only rule for photographs is SUPERSEDED for those subjects.
+
+## 2027-01-01 — A standing CI failure can be fixed by an unrelated merge, and only re-running the test shows it
+
+Three consecutive prior runs (11-26 through 12-21) carried the same two `lib/active-situation.test.ts` failures forward as a live, re-escalated open question. This run, `npm test -- lib/active-situation.test.ts` passed 91/91 on current `main` with no action from me — PR #333 had withdrawn the two mismatched dossiers (`himalaya-landslide`, `tamil-nadu-landslide`) for an unrelated reason (they weren't real events), which incidentally satisfied the test's invariant too. **Do:** before re-escalating a standing test/CI failure that's more than a day old, re-run it against the current `main` first — a fix for a different stated reason can silently resolve it, and re-escalating a solved problem wastes the one channel (Open questions) reserved for things that are actually still open.
