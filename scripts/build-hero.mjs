@@ -56,7 +56,7 @@ import * as S from './lib/situation-shell.mjs';
 import { withSocialImage } from './lib/social-image.mjs';
 import { stampLastmod } from './lib/lastmod.mjs';
 import { homepageSlot, situationHref, TYPE_LABEL } from './lib/active-situation.mjs';
-import { METRIC_ORDER, METRIC_LABEL, METRIC_SHORT, HAZARD_SHORT, eventName } from './lib/event-figures.mjs';
+import { isCorroborated, METRIC_ORDER, METRIC_LABEL, METRIC_SHORT, HAZARD_SHORT, eventName } from './lib/event-figures.mjs';
 
 const CHECK = process.argv.includes('--check');
 /* ── TWO FILES, AND THE DISTINCTION IS THE WHOLE OF AD-28 §7 HERE. ────────
@@ -174,6 +174,21 @@ if (typeof rainTotal !== 'number') fail('rainfall-delhi.json has no reading.tota
 const rainNormal = RAIN.normal_mm;
 
 /* ── FIRE. VIIRS S-NPP, the sensor the slide names. ──────────────────────── */
+/* ── A READING THAT HAS STOPPED MOVING LEAVES THE DECK ───────────────────
+   Rain and fire were read once, in August 2026, by steps no schedule runs, and
+   stood on the homepage as current until January 2027, the fire slide through
+   the whole stubble season it said had not opened. The age is now checked on
+   every build. Out of date means `hidden`, which takes the slide out of the
+   deck, its tabs and its count; fresh data brings it back with no edit. */
+const DAY_MS = 86400000;
+const rainAsOf = Date.parse(`${RAIN.reading?.as_of_label} ${String(RAIN.reading?.since).slice(0, 4)} 12:00 GMT+0530`);
+if (!Number.isFinite(rainAsOf)) fail('rainfall-delhi.json reading.as_of_label is not a day and month');
+if (!FIRE.fetched?.epochMs) fail('fires-nw-india.json has no fetched.epochMs');
+const STALE = {
+  'h-monsoon': Date.now() - rainAsOf > 14 * DAY_MS,
+  'h-fire': Date.now() - FIRE.fetched?.epochMs > 7 * DAY_MS,
+};
+
 const viirs = (FIRE.sensors || []).find((s) => s.id === 'VIIRS_SNPP_NRT');
 if (!viirs) fail('fires-nw-india.json has no VIIRS_SNPP_NRT sensor');
 const fireCount = viirs?.count;
@@ -219,9 +234,15 @@ const SLIDES = [
          reads as "this is where we happen to measure Delhi"; the number is
          not Delhi, it is the worst of 44, and the reader has to be told
          which. The count travels with the name for that reason. */
+      [/(<span class="s-hero-stn">)[^<]*(<\/span>)/,
+        `$1${AIR.city_reading.station.replace(/,\s*Delhi\s*-\s*/, ', ')}$2`, 'provenance: the worst monitor, named'],
       [/(<span class="s-hero-loc">, )[^<]*(<\/span>)/,
-        `$1worst of ${AIR.spread.stations} CPCB monitors — ${AIR.city_reading.station.replace(/,\s*Delhi\s*-\s*/, ', ')}$2`,
-        'provenance: the worst monitor, named, and the count it came from'],
+        `$1worst of ${AIR.spread.stations} CPCB monitors$2`, 'provenance: the count it was selected from'],
+      /* THE NAME AND THE AVERAGE SHOW ON PHONES TOO. The whole disclosure used
+         to sit in .s-hero-loc, which is display:none below 861px, so a phone
+         read "Delhi-NCR, 375" with nothing saying it was one monitor. */
+      [/(<span class="s-hero-mean">)[^<]*(<\/span>)/,
+        `$1City average ${AIR.city_mean.aqi}.$2`, 'provenance: the city average, beside the worst'],
       /* THE PROSE CLAUSE IS THE MULTIPLIER IN WORDS, so it is written from the
          same arithmetic as .mult and not left to a hand edit. It was not, and
          it drifted: the slide shipped "3.9 times the limit" beside a .mult of
@@ -235,7 +256,7 @@ const SLIDES = [
          hold — "Nothing can breathe", the state word. Rebuilding it from a
          template silently deleted them the first time this ran. So only the
          figures inside it move. */
-      [/(<span class="sr">Delhi-NCR \/ Air quality index\. )[\d.,]+( AQI)/,
+      [/(<span class="sr">Delhi’s worst monitor \/ Air quality index\. )[\d.,]+( AQI)/,
         `$1${airAqi}$2`, 'sentence: the numeral'],
       [/(24-hour rolling\. )[A-Za-z ]+(\.)/, `$1${airBand}$2`, 'sentence: the band'],
       [/(<p class="mult"><b>)[^<]*(<\/b>)/, `$1${airMult}&#215;$2`, 'multiplier'],
@@ -258,6 +279,9 @@ const SLIDES = [
     id: 'h-yamuna',
     figure: yamDo,
     edits: [
+      /* THE SOURCE LINE NAMES THE TABLE THE FIGURE CAME FROM. It said "DPCC
+         monthly grab sample, last drawn 4 August 2026" over a 2025 CPCB minimum. */
+      [/(<p class="cap s-hero-src">)Lowest reading of \d{4}/, `$1Lowest reading of ${YAM.year}`, 'source line: the year of the table'],
       [/(<span class="readout" aria-hidden="true">)[^<]*(?:<span class="dp">\.<\/span>[^<]*)?(<\/span>)/,
         `$1${readout(yamDo)}$2`, 'readout'],
       [/(<span class="sr">Yamuna at Nizamuddin \/ Dissolved oxygen\. )[\d.,]+( milligrams)/,
@@ -420,6 +444,12 @@ for (const slide of SLIDES) {
       continue;
     }
     block = block.replace(re, to);
+  }
+  if (slide.id in STALE) {
+    const end1 = block.indexOf('>');
+    const tag = block.slice(0, end1).replace(/\s+hidden$/, '') + (STALE[slide.id] ? ' hidden' : '');
+    block = tag + block.slice(end1);
+    ok(`${slide.id.padEnd(10)} ${STALE[slide.id] ? 'OUT OF DATE, so not in the deck' : 'fresh, in the deck'}`);
   }
   if (block !== before) changed++;
   src = src.slice(0, start) + block + src.slice(end);
@@ -612,7 +642,9 @@ const HOMEPAGE = homepageSlot();
     ok(`${SIT_ID.padEnd(10)} the LCP hint is on Air, which is first again`);
   } else {
     const impact = ev.impact || {};
-    const rows = METRIC_ORDER.map((k) => [k, impact[k]]).filter(([, c]) => c?.value != null);
+    /* ONE OUTLET IS NOT ENOUGH FOR THE FRONT OF THE SITE — isCorroborated(). */
+    const rows = METRIC_ORDER.map((k) => [k, impact[k]]).filter(([, c]) => isCorroborated(c));
+    const hedged = (c) => `${c.hedge ? `${c.hedge} ` : ''}${n0(c.value)}`;
     const lead = rows[0];
     const second = rows[1];
     const name = eventName(ev);
@@ -640,10 +672,10 @@ const HOMEPAGE = homepageSlot();
       ? (METRIC_SHORT[lead[0]] || (lead[1].label || METRIC_LABEL[lead[0]] || '').toLowerCase())
       : 'independent publishers reporting it';
     const mult = second
-      ? `<b>${n0(second[1].value)}</b> ${esc(METRIC_SHORT[second[0]] || (second[1].label || '').toLowerCase())}`
+      ? `<b>${esc(hedged(second[1]))}</b> ${esc(METRIC_SHORT[second[0]] || (second[1].label || '').toLowerCase())}`
       : '<b>&mdash;</b>';
     const sr = `${name}. ${TYPE_LABEL}, ${status.label.toLowerCase()}. `
-      + (lead ? `${lead[1].value} ${(lead[1].label || '').toLowerCase()}, ${(CLAIM_STATUS_LABEL[lead[1].status] || '').toLowerCase()}.`
+      + (lead ? `${hedged(lead[1])} ${(lead[1].label || '').toLowerCase()}, ${(CLAIM_STATUS_LABEL[lead[1].status] || '').toLowerCase()}.`
         : `No count reported yet; ${ev.corroboration.independent_publishers} publishers carrying it.`);
 
     /* ★ SHOWING IS DONE OUTSIDE THE MATCHED-EXACTLY-ONCE TABLE, BECAUSE IT IS
@@ -665,7 +697,7 @@ const HOMEPAGE = homepageSlot();
          situation" at 1440, directly above the verdict, where a reader is
          looking for the subject. */
       [/(<p class="lbl s-hero-id">)[^<]*(<\/p>)([\s\S]*?<span class="unit">)[^<]*(<\/span>)/,
-        `$1${esc(subject)}$2$3${esc(unit)}$4`, 'the identity beside the numeral, and the unit'],
+        `$1${esc(subject)}$2$3${esc(lead?.[1].hedge ? `${lead[1].hedge} this many ${unit}` : unit)}$4`, 'the identity beside the numeral, and the unit'],
       [/(<div class="s-hero-acct">\s*<p class="lbl s-hero-id">)[^<]*(<\/p>)/,
         `$1${esc(subject)}$2`, 'the identity above the verdict'],
       [/(<p class="mult">)[\s\S]*?(<\/p>)/, `$1${mult}$2`, 'the second figure'],

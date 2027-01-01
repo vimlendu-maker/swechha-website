@@ -430,6 +430,9 @@ export function placeVocabulary(place) {
   for (const [sub, parent] of Object.entries(REGION_OF)) {
     if (String(parent).toLowerCase() === p) out.add(sub);
   }
+  /* Headlines write "J&K". Without this the Kashmir avalanche page failed its
+     own place gate on 1 January 2027 and stopped every event page updating. */
+  if (p === 'kashmir') out.add('j&k');
   const zone = TIER2.find((z) => z.match.some((m) => m === p));
   if (zone) for (const m of zone.match) out.add(m);
   return [...out];

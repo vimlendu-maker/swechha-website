@@ -499,3 +499,23 @@ What happened: 53 video posts were collected into `window.__vj`, then lost when 
 What happened: the owner asked for Swechha's podcast series on his page. Ten episodes on @swechhaindia name him in the title or description. The 2026 series' first episode (`_ZZ4TaY_CQo`) does not, although he probably hosts it, so it was left out rather than assumed.
 
 **Do:** keep the organisation's own content in its own group (`profile: "podcast"`) and never mix it into the coverage groups. If an episode's page doesn't name him, ask the owner whether he's in it rather than inferring it from the series.
+
+## 2027-01-01 — a figure on the homepage needs two outlets that agree, and its hedge
+
+What happened: the homepage said "6,000 confirmed dead, 2 missing" for the Nepal flood. "Toll nears 6,000" lost its "nears"; "bodies of 2 missing South Koreans identified" was read as two people missing; and the label said "confirmed" over a media report.
+What to do: the extractor now keeps the hedge, skips people who have been accounted for, and the homepage prints an extracted toll only when two publishers agree (`isCorroborated`). Test any new headline pattern against a headline that closes a case, not only one that opens it.
+
+## 2027-01-01 — a hand-read number must expire by itself
+
+What happened: rain (19 August) and fire (August) stood on the homepage as current until January. Nothing refreshes either: rain is hand-typed, and `fetch-fires.mjs` was never in `data:situations`.
+What to do: both slides now leave the deck when out of date. Before scheduling the fire fetch, change what it leads on: NASA's S-NPP feed returned no rows nationally in late December while NOAA-20 returned thousands, so leading on S-NPP would print a false zero. `sensor_gap.off_season` also assumes the fetch runs out of season.
+
+## 2027-01-01 — an event is not active because it is still written about
+
+What happened: status came from the age of the reporting, so reconstruction stories kept an August flood "active" for four months.
+What to do: after 30 days a derived status tops out at "stabilising" and the event leaves the homepage. `situation_status` still lets a person hold one up.
+
+## 2027-01-01 — owner decisions after the outside art-direction audit
+
+Approved by the owner: people, places, journeys and the farm go to COLOUR (the top reading band and archive photos stay black and white), homepage first; the homepage is reordered with who we are and impact straight after the top reading, and the 27-year archive wall is removed; four live features (24-hour air line, your city's air, a month of Delhi air, next dates to join, hidden while there are none). Corrections publish at once; the redesign waits for the owner's approval on a preview.
+What to do: the black-and-white-only rule for photographs is SUPERSEDED for those subjects.
