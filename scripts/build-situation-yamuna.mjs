@@ -11,6 +11,7 @@
 // D-10.1 forbids claiming it. So the state word is PERIODIC everywhere and the
 // page is built to be good at that rather than to look like a dashboard.
 import * as S from './lib/situation-shell.mjs';
+import { riverClaimErrors } from './lib/river-claims.mjs';
 import { seo } from './lib/seo-register.mjs';
 const { esc, n0, n1, compact, opener, tabs, hole, kd, KIND_LEGEND, ARROW, MON3, stateChip , crumb, siblings } = S;
 
@@ -23,6 +24,7 @@ const XC = S.J('yamuna-crosscheck.json');        // riverwatchindia, secondary
 const ATTN = S.J('attention-yamuna.json');
 const NEWS = S.J('coverage-yamuna.json');
 const RIV = S.J('rivers-india.json');            // the national picture + WHO health
+const RIV24 = S.J('rivers-cpcb-2024.json');      // CPCB's own 2024 readings, by river
 const GW = S.J('groundwater-india-2025.json');   // CGWB, the other water
 const GAN = S.J('ganga-parliament-2026.json');   // the national programme
 
@@ -163,15 +165,25 @@ B.india = () => {
   const dh = R.the_delhi_hole;
   const top = R.rivers.slice(0, 10);
   const rest = R.rivers.slice(10);
-  const worst = Math.max(...R.rivers.map(r => r.bod_worst));
+  /* THE YAMUNA STANDS APART WHEN IT CANNOT BE RANKED: CPCB's own reading, the
+     same year as the table, with no position in front of it. */
+  const own = R.rivers.some(r => r.river === 'Yamuna') ? null : {
+    river: 'Yamuna', bod_worst: RIV24.delhi.bod_worst, stations: RIV24.delhi.stations,
+    bod_times_limit: +(RIV24.delhi.bod_worst / R.limits.bod).toFixed(1),
+  };
+  const gone = R.unranked.filter(r => r.river !== 'Yamuna').map(r => r.river);
+  const worst = Math.max(...R.rivers.map(r => r.bod_worst), own?.bod_worst ?? 0);
+  for (const e of riverClaimErrors(`${dh.headline} ${dh.reading}`, R, RIV24)) {
+    console.error(`DATA IS WRONG: the river ranking note: ${e}`); sh.bad++;
+  }
 
   const riverRow = (r, i) => {
     const isY = /^Yamuna$/i.test(r.river);
     const w = Math.max(2, Math.round(r.bod_worst / worst * 100));
     const wLim = Math.round(R.limits.bod / worst * 100);
     return `<div class="r-rw${isY ? ' is-y' : ''}">
-          <span class="cap r-rw-i">${i + 1}</span>
-          <span class="r-rw-n">${esc(r.river)}${isY ? '<i class="r-rw-y">this page</i>' : ''}</span>
+          <span class="cap r-rw-i">${i == null ? '&mdash;' : i + 1}</span>
+          <span class="r-rw-n">${esc(r.river)}${isY ? `<i class="r-rw-y">${i == null ? 'in Delhi, from CPCB' : 'this page'}</i>` : ''}</span>
           <span class="r-rw-b" role="img" aria-label="worst BOD ${n1(r.bod_worst)} milligrams per litre, ${r.bod_times_limit} times the limit">
             <i class="r-rw-f" style="--w:${w}%"></i><i class="r-rw-l" style="--x:${wLim}%"></i></span>
           <span class="r-rw-v">${n1(r.bod_worst)}</span>
@@ -216,6 +228,7 @@ B.india = () => {
             <span class="lbl">BOD</span><span class="lbl">&times;limit</span><span class="lbl">St</span>
           </div>
           <div class="r-rows">
+        ${own ? riverRow(own, null) : ''}
         ${top.map(riverRow).join('\n        ')}
           </div>
           <details class="dx">
@@ -224,7 +237,7 @@ B.india = () => {
         ${rest.map((r, i) => riverRow(r, i + 10)).join('\n        ')}
             </div></div>
           </details>
-          <p class="cap r-hole"><b>${esc(dh.headline)}</b> ${esc(dh.reading)}</p>
+          <p class="cap r-hole"><b>${esc(dh.headline)}</b> ${esc(dh.reading)}${gone.length ? ` The ${gone.map(esc).join(' and the ')} ${gone.length > 1 ? 'are' : 'is'} left out for the same reason.` : ''}</p>
           <p class="cap r-note"><b>And a ranking of worst readings is a weaker claim than it looks.</b>
             ${esc(R.the_station_count_caveat)} The last column is the station count for that reason.</p>
         </div>`],
@@ -592,11 +605,11 @@ B.sources = () => {
       <div class="y-xc">
         <div class="y-xc-r"><span class="y-xc-v">${n0(XC.crosscheck.declared.stations)}</span><span class="cap">stations its headline and share text claim</span></div>
         <div class="y-xc-r"><span class="y-xc-v">${n0(XC.crosscheck.parsed)}</span><span class="cap">rows in the table it actually draws</span></div>
-        <div class="y-xc-r"><span class="y-xc-v is-red">${XC.crosscheck.yamuna_delhi_rows}</span><span class="cap">of its ${XC.crosscheck.yamuna_rows} Yamuna stations that are in Delhi</span></div>
-        <div class="y-xc-r"><span class="y-xc-v">${XC.crosscheck.malformed.length}</span><span class="cap">records with two stations merged into one row</span></div>
+        <div class="y-xc-r"><span class="y-xc-v is-red">${XC.crosscheck.yamuna_delhi_rows}</span><span class="cap">of its ${XC.crosscheck.yamuna_rows_intact} intact Yamuna rows that are in Delhi</span></div>
+        <div class="y-xc-r"><span class="y-xc-v">${XC.crosscheck.malformed.length}</span><span class="cap">rows with several stations&rsquo; names run into one</span></div>
       </div>
       <p class="cap y-panel-c">On the stretch this page is about, the second source is silent: it
-        carries no Palla, no Wazirabad, no ITO, no Okhla. That is why it is a cross-check and not a
+        has no intact row for Palla, Wazirabad, ITO or Okhla. That is why it is a cross-check and not a
         reading. Neither number is averaged into the other.</p>
         </div>
       </details>
