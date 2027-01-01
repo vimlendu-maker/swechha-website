@@ -21,14 +21,13 @@
  *      Bank's keyless API. This is the layer the river tables cannot supply:
  *      CPCB measures the water, and nobody in that chain counts a person.
  *
- * ★ THE RANKING'S OWN BIGGEST FLAW, AND IT IS PUBLISHED ON THE PAGE.
- * The source table contains NO DELHI YAMUNA STATION. So the Yamuna's row in
- * this ranking is computed without the worst stretch of the Yamuna — the one
- * the whole page is about. Measured against CPCB's direct 2025 Yamuna table,
- * the river's true worst BOD in Delhi is 72 mg/L against the 26 this table can
- * see. The ranking therefore UNDERSTATES the Yamuna, and the page says so
- * beside it rather than quietly substituting the better number and leaving a
- * ranking whose rows come from two different tables.
+ * ★ THE YAMUNA IS NOT RANKED, AND THE PAGE SAYS SO.
+ * The source table has lost CPCB's Delhi stations: their names are run into the
+ * row for Asgarpur, in Uttar Pradesh (scripts/lib/rivers.mjs has the account).
+ * Until 1 January 2027 this script ranked the river anyway, and when the
+ * upstream table changed on 22 December it went from eighth to first overnight
+ * on a reading that was not Delhi's. A river damaged that way is now listed in
+ * `unranked`, and CPCB's own 2024 reading is shown beside the ranking instead.
  *
  * ★ WHY A RANKING IS A WEAKER CLAIM THAN IT LOOKS, from the template: "A
  * snapshot is not a fact." Every row here is a MAXIMUM across that river's
@@ -44,61 +43,26 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { rankRivers } from './lib/rivers.mjs';
 
 const OUT = resolve(process.argv[2] || 'data/rivers-india.json');
 const SRC = resolve('data/yamuna-crosscheck.json');
 const UA = 'SwechhaBot/1.0 (https://swechha.in; vimlendu@swechha.in)';
 const xc = JSON.parse(readFileSync(SRC, 'utf8'));
+const CPCB = JSON.parse(readFileSync(resolve('data/rivers-cpcb-2024.json'), 'utf8'));
+const CPCB_2025 = JSON.parse(readFileSync(resolve('data/yamuna-cpcb-2025.json'), 'utf8'));
 
 /* ── 1. THE RANKING ─────────────────────────────────────────────────────── */
 const MIN_STATIONS = 3;   // a river with one station is a station, not a river
-
-/** Pull the river name out of a CPCB station name. Confluence stations name two
-    rivers ("RIVER GANGA AFTER CONFLUENCE OF RIVER BHAGIRATHI"); the FIRST is
-    the one being measured, which is why the match is anchored at the start. */
-function riverOf(name) {
-  const n = String(name).toUpperCase();
-  const m = /^\s*RIVER\s+([A-Z\-' ]+?)(?:\s+(?:AT|U\/S|D\/S|AFTER|BEFORE|BEFOR|B\/C|A\/C|NEAR|DOWN|DOWNSTREAM|UPSTREAM)\b|,|$)/.exec(n);
-  if (m) return m[1].trim();
-  const alt = /^\s*RIVER\s+([A-Z\-']+)/.exec(n);
-  return alt ? alt[1].trim() : null;
-}
-
-const byRiver = new Map();
-for (const s of xc.crosscheck.stations || []) {
-  const r = riverOf(s.name);
-  if (!r || s.bod == null) continue;
-  if (!byRiver.has(r)) byRiver.set(r, { river: r, stations: 0, bod: [], fcMax: null, flagged: 0 });
-  const a = byRiver.get(r);
-  a.stations++;
-  a.bod.push(s.bod);
-  if (s.fc != null) a.fcMax = a.fcMax == null ? s.fc : Math.max(a.fcMax, s.fc);
-  if (s.polluted || s.contaminated) a.flagged++;
-}
-
 // CPCB's Primary Water Quality Criteria, the same limits the Yamuna page uses.
 const LIMIT_BOD = 3.0, LIMIT_FC = 2500;
-const rivers = [...byRiver.values()]
-  .filter(r => r.stations >= MIN_STATIONS)
-  .map(r => ({
-    river: title(r.river),
-    stations: r.stations,
-    bod_worst: +Math.max(...r.bod).toFixed(1),
-    bod_mean: +(r.bod.reduce((a, b) => a + b, 0) / r.bod.length).toFixed(1),
-    fc_worst: r.fcMax,
-    // Multiples of the published limit. Division on two published numbers.
-    bod_times_limit: +(Math.max(...r.bod) / LIMIT_BOD).toFixed(1),
-    fc_times_limit: r.fcMax == null ? null : Math.round(r.fcMax / LIMIT_FC),
-    stations_flagged: r.flagged,
-  }))
-  .sort((a, b) => b.bod_worst - a.bod_worst);
+const { rivers, unranked, merged_rows, stations_used } = rankRivers(
+  xc.crosscheck.stations || [], CPCB, { minStations: MIN_STATIONS, limitBod: LIMIT_BOD, limitFc: LIMIT_FC });
 
-function title(s) {
-  return s.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase())
-    .replace(/\bOf\b/g, 'of').trim();
-}
-
-const yamunaRow = rivers.find(r => /^Yamuna$/i.test(r.river)) || null;
+const yamunaRow = [...rivers, ...unranked].find(r => r.river === 'Yamuna') || null;
+const yamunaRanked = rivers.some(r => r.river === 'Yamuna');
+const delhiRows = xc.crosscheck.yamuna_delhi_rows;
+const worstDelhi2025 = CPCB_2025.stations.find(s => s.code === CPCB.delhi.code).bod.max;
 
 /* ── 2. THE HEALTH FIGURES ──────────────────────────────────────────────── */
 const WB = [
@@ -192,21 +156,28 @@ const out = {
     method: `A river's figure is the WORST reading across its stations. Rivers with fewer than `
           + `${MIN_STATIONS} stations in the table are excluded, because one station is a station, not a river.`,
     rivers_ranked: rivers.length,
-    stations_used: (xc.crosscheck.stations || []).filter(s => s.bod != null).length,
+    stations_used,
+    merged_rows_left_out: merged_rows,
     rivers,
-    /* THE FLAW, ON THE PAGE. */
+    unranked,
+    /* THE FLAW, ON THE PAGE. The wording follows the data: if the compiler ever
+       restores Delhi, the river is ranked and this stops saying otherwise. */
     the_delhi_hole: {
-      headline: 'This ranking cannot see the Yamuna in Delhi.',
+      headline: yamunaRanked ? 'The Yamuna is ranked from the compiled table.' : 'The Yamuna is not ranked here.',
       yamuna_rows_in_source: xc.crosscheck.yamuna_rows,
-      yamuna_delhi_rows_in_source: xc.crosscheck.yamuna_delhi_rows,
-      yamuna_worst_bod_here: yamunaRow?.bod_worst ?? null,
-      yamuna_worst_bod_cpcb_delhi: 72.0,
-      cpcb_source: 'CPCB, water quality data of river Yamuna 2025, station 1812 — Okhla after the Shahdara drain',
-      reading: 'The compiled table carries no Delhi Yamuna station, so the Yamuna\'s row below is '
-             + 'computed without the stretch this page is about. CPCB\'s own Yamuna table puts the '
-             + 'worst Delhi BOD at 72 mg/L. The ranking therefore understates this river, and the '
-             + 'two numbers are shown together rather than one being swapped for the other — a '
-             + 'ranking whose rows come from two different tables is not a ranking.',
+      yamuna_rows_intact: xc.crosscheck.yamuna_rows_intact,
+      yamuna_delhi_rows_in_source: delhiRows,
+      yamuna_worst_bod_here: yamunaRow?.bod_worst ?? yamunaRow?.bod_worst_here ?? null,
+      yamuna_worst_bod_cpcb_delhi: worstDelhi2025,
+      yamuna_worst_bod_cpcb_delhi_2024: CPCB.delhi.bod_worst,
+      cpcb_source: 'CPCB, water quality data of river Yamuna 2025 and water quality of rivers 2024, station '
+                 + `${CPCB.delhi.code} — ${CPCB.delhi.place}`,
+      reading: yamunaRanked
+        ? `CPCB's own tables put the river's worst Delhi reading at ${CPCB.delhi.bod_worst} mg/L in 2024 and `
+          + `${worstDelhi2025} in 2025, both at ${CPCB.delhi.place}.`
+        : 'The ranking comes from RiverWatch India\'s compilation of CPCB data, and that table has lost '
+          + 'the Delhi stations: their names are run into the row for the next one downstream. '
+          + `CPCB's own tables read ${CPCB.delhi.bod_worst} mg/L in Delhi in 2024 and ${worstDelhi2025} in 2025, both at ${CPCB.delhi.place}.`,
     },
     the_station_count_caveat: 'Each figure is a maximum, so a river with more stations has more '
       + 'chances to record a bad one. The station count is printed on every row. A river measured '
@@ -253,6 +224,6 @@ for (const r of rivers.slice(0, 10)) {
   console.log(`  ${r.river.padEnd(16)} BOD ${String(r.bod_worst).padStart(5)} (${String(r.bod_times_limit).padStart(5)}x limit)  ` +
     `bacteria ${String(r.fc_worst == null ? '—' : r.fc_worst.toLocaleString('en-IN')).padStart(12)}  ${r.stations} stations`);
 }
-if (yamunaRow) console.log(`\nYamuna in this table: BOD ${yamunaRow.bod_worst} — but CPCB's Delhi stretch reads 72. The table cannot see Delhi.`);
+for (const u of unranked) console.log(`\nNot ranked: ${u.river}. ${u.bod_worst_here} in this table, ${u.bod_worst_cpcb ?? 'not transcribed'} at CPCB.`);
 if (washDeaths) console.log(`\nWASH deaths ${washDeaths.year}: ${washDeaths.deaths.toLocaleString('en-IN')} (${washDeaths.sum})`);
 console.log(`wrote ${OUT}`);

@@ -41,6 +41,7 @@ import { readFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import * as S from './lib/situation-shell.mjs';
 import { seo } from './lib/seo-register.mjs';
+import { riverClaimErrors } from './lib/river-claims.mjs';
 const { esc, opener, ARROW, disclose } = S;
 /* The Journal's own date format, the same one journalRail renders in the shell.
    Kept here rather than exported because a Learn door shows one date and the
@@ -81,8 +82,24 @@ const dataset = (file) => {
    exists because "limits.PM2.5.h24" cannot be split on dots — the pollutant's
    own name contains one, and splitting it addressed `limits.PM2` and found
    nothing. A key with a dot in it takes the array. */
-const dig = (obj, path) => (Array.isArray(path) ? path : path.split('.')).reduce(
-  (o, k) => (o == null ? undefined : o[/^\d+$/.test(k) ? Number(k) : k]), obj);
+/* ★ A RIVER IS LOOKED UP BY NAME, NEVER BY POSITION. A ranking re-sorts itself
+   when its data refreshes, and "rivers.7" then hands the Mutha's reading to a
+   row labelled the Yamuna, which is what this section printed for ten days in
+   December 2026. So a segment may be an OBJECT naming the record wanted
+   ({"river":"Sabarmati"}), it must match exactly one, and a bare number into a
+   list of rivers fails the build. */
+const dig = (obj, path) => (Array.isArray(path) ? path : path.split('.')).reduce((o, k) => {
+  if (o == null) return undefined;
+  if (typeof k === 'object') {
+    const hits = Array.isArray(o) ? o.filter((r) => Object.entries(k).every(([f, v]) => r?.[f] === v)) : [];
+    return hits.length === 1 ? hits[0] : undefined;
+  }
+  if (/^\d+$/.test(k) && Array.isArray(o) && o.some((r) => r?.river)) {
+    dataFail(`a river is addressed by position (${JSON.stringify(path)}). Name it: {"river":"…"}.`);
+    return undefined;
+  }
+  return o[/^\d+$/.test(k) ? Number(k) : k];
+}, obj);
 
 /* ── A LEARN PAGE MAY NOT REFERENCE A LIVE READING. ─────────────────────
    These pages are rebuilt when their prose changes, not when the air changes.
@@ -120,7 +137,7 @@ function resolve(ref, where) {
   if (!d) { dataFail(`${where}: no dataset data/${ref.file}`); return null; }
   const v = dig(d, ref.path);
   if (v === undefined || v === null) {
-    dataFail(`${where}: data/${ref.file} has nothing at "${ref.path}"`);
+    dataFail(`${where}: data/${ref.file} has nothing at ${JSON.stringify(ref.path)}`);
     return null;
   }
   if (typeof v === 'object') {
@@ -185,6 +202,19 @@ for (const a of ARTICLES) {
     dataFail(`${w}: lead photograph ${a.frame.src} is not on disk.`);
   }
   if (a.frame && !a.frame.alt) dataFail(`${w}: the lead photograph has no alt text.`);
+  /* PROSE ABOUT THE RIVER RANKING AGREES WITH THE RANKING: the Yamuna's rank,
+     the number of rivers, and what the table holds of Delhi. Read on every
+     article that draws on river data, and on its search description. */
+  if (/"rivers-[a-z]+(?:-\d+)?\.json"/.test(JSON.stringify(a))) {
+    const said = JSON.stringify(a) + JSON.stringify(seo(`/learn/${a.slug}`));
+    for (const e of riverClaimErrors(said, dataset('rivers-india.json').ranking, dataset('rivers-cpcb-2024.json'))) {
+      dataFail(`${w}: ${e}`);
+    }
+    for (const r of a.standard?.rows || []) {
+      const named = Array.isArray(r.ref?.path) && r.ref.path.find((k) => k?.river)?.river;
+      if (named && !r.name.includes(named)) dataFail(`${w}: the row "${r.name}" reads the ${named}.`);
+    }
+  }
 }
 /* ── AN HTML ENTITY MAY NOT REACH A FIELD THIS GENERATOR ESCAPES. ────────
    `esc()` turns `&` into `&amp;`, so `&deg;C` written in a row's unit ships to

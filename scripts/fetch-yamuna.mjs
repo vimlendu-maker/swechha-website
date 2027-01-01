@@ -29,13 +29,13 @@
  *           CPCB's PDF does not: LAT/LON PER STATION. That is what makes the
  *           geography band possible at all.
  *
- * WHY riverwatch IS A CROSS-CHECK AND NEVER THE READING. Measured on
- * 21 August 2026, the site's own headline and share text claim "481 out of
- * 1,553 monitoring stations exceed safe pollution limits" while the table the
- * page actually draws contains ~630 rows. Not one Delhi Yamuna station is in
- * it — no Palla, no Wazirabad, no ITO, no Okhla — so on the stretch this page
- * is about, it has nothing to say. It also carries one row corrupted at
- * source, with two stations merged into a single record.
+ * WHY riverwatch IS A CROSS-CHECK AND NEVER THE READING. Until 21 December
+ * 2026 it published 630 rows, the ones it could place on a map, against the
+ * 1,553 stations in its headline. It now publishes all 1,553. Checked against
+ * CPCB's 2024 PDFs its values are right and some of its rows are not: seven
+ * Delhi stations are gone, their names run into the row for Asgarpur, in Uttar
+ * Pradesh. So on the stretch this page is about it still has nothing to say.
+ * scripts/lib/rivers.mjs has the whole account.
  *
  * None of that makes it useless. It makes it a SECOND SOURCE, and the rule
  * from the template is that two sources which disagree get published as two
@@ -52,6 +52,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fetchUpstream } from './lib/fetch-cpcb.mjs';
+import { riverOf, stateRepeats } from './lib/rivers.mjs';
 
 /** A PDF, tolerantly detected.
     The magic number is not always at offset 0: CGWB's national groundwater
@@ -142,7 +143,8 @@ async function crosscheck() {
     return { ok: false, error: `unexpected columns: ${head.join(',')}` };
   }
 
-  const num = (v) => { const n = Number(String(v).trim()); return Number.isFinite(n) ? n : null; };
+  // A blank is not a zero: Number('') is 0, and 925 stations have no coordinates.
+  const num = (v) => { const t = String(v).trim(); const n = Number(t); return t !== '' && Number.isFinite(n) ? n : null; };
   const stations = rows.slice(1)
     .filter(r => r.length >= 9 && r[0].trim())
     .map(r => ({
@@ -161,7 +163,9 @@ async function crosscheck() {
     source_year: /CPCB[^.]{0,40}2024/.test(html) ? 2024 : null,
   };
 
-  const yamuna = stations.filter(s => /YAMUNA/i.test(s.name));
+  // By the river being MEASURED: "RIVER BETWA BEFORE CONF. YAMUNA" is the Betwa.
+  const yamuna = stations.filter(s => riverOf(s.name) === 'YAMUNA');
+  const yamunaIntact = yamuna.filter(s => !stateRepeats(s.state));
   const withCoords = stations.filter(s => s.lat !== null && s.lng !== null);
   // Counted against riverwatch's OWN flags, not against a limit we chose.
   const flagged = stations.filter(s => s.polluted || s.contaminated);
@@ -175,15 +179,7 @@ async function crosscheck() {
      — a single monitoring station cannot be in two states — so that is the
      only thing counted. Under-claiming beats over-claiming on a page whose
      subject is other people's data quality. */
-  const stateRepeat = (v) => {
-    const t = String(v).trim().split(/\s+/);
-    for (let n = 1; n <= 2 && n * 2 <= t.length; n++) {
-      const first = t.slice(0, n).join(' ');
-      if (t.slice(n, n * 2).join(' ') === first) return true;
-    }
-    return false;
-  };
-  const malformed = stations.filter(s => stateRepeat(s.state));
+  const malformed = stations.filter(s => stateRepeats(s.state));
 
   return {
     ok: true, error: null,
@@ -197,8 +193,11 @@ async function crosscheck() {
     flagged: flagged.length,
     with_coords: withCoords.length,
     yamuna_rows: yamuna.length,
+    yamuna_rows_intact: yamunaIntact.length,
     // Delhi is the stretch this page is about, so its absence is the point.
-    yamuna_delhi_rows: yamuna.filter(s => /DELHI/i.test(s.state) || /DELHI/i.test(s.name)).length,
+    // INTACT rows only: a merged row whose name mentions Delhi carries another
+    // station's reading, and counting it is how the page came to say "2".
+    yamuna_delhi_rows: yamunaIntact.filter(s => /DELHI/i.test(s.state) || /DELHI/i.test(s.name)).length,
     malformed: malformed.map(s => ({ code: s.code, name: s.name, state: s.state })),
     yamuna: yamuna,
     stations,
@@ -229,8 +228,8 @@ const out = {
   },
   caveats: [
     'CPCB is the primary source for every reading on this page. riverwatch is never the reading.',
-    'riverwatch publishes no Delhi Yamuna station, so on this page\'s own stretch it is silent.',
-    'Its declared station total and its published row count disagree. Both are recorded.',
+    'riverwatch has no intact Delhi Yamuna row, so on this page\'s own stretch it is silent.',
+    'Its declared station total and its published row count are both recorded.',
     'A failed fetch is recorded as null. It is never recorded as zero stations over the limit.',
     'Coordinates come from the secondary source and are used for placement only, never for a value.',
   ],
@@ -254,7 +253,7 @@ if (doc.ok) {
 if (xc.ok) {
   console.log(`crosscheck: ${xc.parsed} stations parsed, ${xc.with_coords} with coordinates, ${xc.flagged} flagged by the source itself`);
   if (xc.discrepancy) console.log(`            declares ${xc.discrepancy.declared}, publishes ${xc.discrepancy.parsed} — recorded, not resolved`);
-  console.log(`            Yamuna rows ${xc.yamuna_rows}, of them in Delhi: ${xc.yamuna_delhi_rows}`);
+  console.log(`            Yamuna rows ${xc.yamuna_rows}, intact ${xc.yamuna_rows_intact}, of those in Delhi: ${xc.yamuna_delhi_rows}`);
   if (xc.malformed.length) console.log(`            ${xc.malformed.length} malformed row(s) at source: ${xc.malformed.map(m => m.code).join(', ')}`);
 } else {
   console.log(`crosscheck: FAILED — ${xc.error} (recorded as null, not as zero)`);
